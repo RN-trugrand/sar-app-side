@@ -41,15 +41,15 @@
 <main>
 
 <h1>Personvern i SAR</h1>
-<p class="sub">Rescue Norway · Sist oppdatert 19. november 2026</p>
+<p class="sub">Rescue Norway · Sist oppdatert 30. november 2026</p>
 <p class="lang"><a href="#english">English version below</a></p>
 
 <div class="card">
   <p><strong>Kort fortalt:</strong> SAR har ingen konto, ingen sporing, ingen reklame og ingen analyseverktøy.
-  Posisjonen din brukes på telefonen, og sendes bare til tjenestene som leverer vær, tidevann og stedsnavn, og bare
+  Posisjonen din brukes på telefonen, og sendes bare til tjenestene som leverer vær, naturfarevarsler, tidevann og stedsnavn, og bare
   når du bruker appen. Rescue Norway mottar bare det du ber om, for eksempel kartutsnittet når du ser på fartøy eller
-  fly, eller startpunktet for en drivberegning, ikke hvem du er. Slår du på varsler, lagrer vi en anonym
-  push-adresse for enheten og hva du vil varsles om.</p>
+  fly, eller startpunktet for en drivberegning, ikke hvem du er. Slår du på varsler eller bruker widgeten RS-favoritter, lagrer vi en anonym
+  push-adresse og hva du vil varsles om eller følge.</p>
 </div>
 
 <h2>Hvem er ansvarlig</h2>
@@ -58,26 +58,39 @@ Spørsmål om personvern kan sendes til <a href="mailto:sarapp@rescuenorway.no">
 
 <h2>Posisjon</h2>
 <p>Appen ber om tilgang til posisjon <em>mens appen er i bruk</em>. Posisjonen brukes til å vise koordinatene dine
-i ulike formater, og til å hente tidevann, værvarsel og farevarsler der du er. Appen bruker ikke posisjon i
+i ulike formater, og til å hente tidevann, værvarsel og farevarsler (også flom, jordskred og snøskred) der du er. Appen bruker ikke posisjon i
 bakgrunnen. Du kan når som helst slå av tilgangen i Innstillinger → Personvern og sikkerhet → Stedstjenester.
 Uten posisjon kan du fortsatt skrive inn koordinater og velge sted selv.</p>
 
 <h2>Hva som sendes, og til hvem</h2>
 <ul>
   <li><strong><a href="https://www.met.no/">Meteorologisk institutt</a></strong> (api.met.no): koordinater avrundet til
-  4 desimaler (omtrent 10 meter) og eventuelt høyde over havet, for værvarsel og havstrøm. Farevarsler hentes som én felles liste
-  for hele Norge, uten posisjon.</li>
-  <li><strong><a href="https://www.kartverket.no/">Kartverket</a></strong> (vannstand.kartverket.no): koordinatene til
-  stedet du ser tidevann for, og kartfliser for området du ser på i Kart-fanen (sjøkart og Norgeskart).</li>
-  <li><strong>Rescue Norway</strong> (rescuemaps.no), når fartøy (AIS) eller fly (ADS-B) er slått på i Kart:
-  hjørnene av kartutsnittet du ser på. Appen holder en åpen forbindelse til serveren vår mens Kart er åpent, og får
+  4 desimaler (omtrent 10 meter) og eventuelt høyde over havet, for værvarsel, nedbør de neste 90 minuttene, bølger og havstrøm.
+  Det gjelder stedet du ser været for, punktet du velger «Vær» for i Kart, og startpunktet når du åpner drivberegningen.
+  Farevarsler, kystvarsel og havvarsel hentes som felles lister, og radar- og satellittbilder for områdene du velger,
+  uten posisjonen din.</li>
+  <li><strong><a href="https://www.kartverket.no/">Kartverket</a></strong>: koordinatene til stedet du ser tidevann
+  for (vannstand.kartverket.no), koordinatene til stedet du ser været for, avrundet til 4 desimaler, for å finne hvilken
+  kommune det ligger i (api.kartverket.no), og kartfliser for området du ser på i Kart-fanen (sjøkart og Norgeskart,
+  cache.kartverket.no).</li>
+  <li><strong><a href="https://www.nve.no/">Norges vassdrags- og energidirektorat (NVE)</a></strong> (api01.nve.no):
+  kommunenummeret til stedet du ser været for, for flom- og jordskredvarsler, og koordinatene avrundet til 3 desimaler
+  (omtrent 100 meter), for snøskredvarsel.</li>
+  <li><strong>Rescue Norway</strong> (rescuemaps.no), når fartøy (AIS), fly (ADS-B) eller vind, bølger og strøm er slått på i
+  Kart: hjørnene av kartutsnittet du ser på. Appen holder en åpen forbindelse til serveren vår mens Kart er åpent, og får
   fartøy, redningsskøyter og fly i området etter hvert som de endrer seg. Flytter du kartet, sendes det nye utsnittet.
   Posisjonen din sendes ikke.</li>
   <li><strong>Rescue Norway</strong> (rescuemaps.no), bare når du ber om det i Kart: søketeksten når du søker etter
-  fartøy eller fly, hvilket fartøy eller fly du åpner spor, rapport eller avspilling for, og tidsrommet, start- og
+  fartøy eller fly, hvilket fartøy eller fly du åpner detaljer,
+  bilde, flyrute, spor, rapport eller avspilling for, og tidsrommet, start- og
   sluttpunkt når du måler sjørute, og startpunktet i kartet, objekttype, antall timer og vind og strøm når du trykker
   «Beregn drift». Serveren vår henter svaret, eller kjører drivberegningen med OpenDrift, og sender det tilbake.
-  Vi tar ikke vare på det, bortsett fra en kort hurtigbuffer på noen minutter og de tekniske loggene (se under).</li>
+  Vi tar ikke vare på det, bortsett fra midlertidige hurtigbuffere som ikke er knyttet til deg (for eksempel bildet av et fartøy) og de
+  tekniske loggene (se under).</li>
+  <li><strong>Webkameraer og bilder:</strong> listen over webkameraer hentes fra Rescue Norway uten posisjon. Åpner du et
+  webkamera, henter telefonen bilde eller video direkte fra eieren av kameraet, for eksempel Statens vegvesen. Har et
+  fartøy eller fly du trykker på et bilde, hentes det direkte fra Redningsselskapet, Wikimedia Commons eller
+  planespotters.net. Forespørslene inneholder ikke noe om deg.</li>
   <li><strong><a href="https://www.openstreetmap.org/">OpenStreetMap</a></strong> (tile.openstreetmap.org): kartfliser
   for området du ser på i Kart-fanen når OpenStreetMap-laget er valgt. Behandles etter
   <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundations personvernerklæring</a>.</li>
@@ -88,7 +101,7 @@ Uten posisjon kan du fortsatt skrive inn koordinater og velge sted selv.</p>
   Norgeskart, eller deler koordinater, går de til tjenesten eller mottakeren du velger.</li>
 </ul>
 <p>Appen sender alle forespørsler kryptert (HTTPS). Appen sender med navnet på appen og vår kontaktadresse
-til MET, slik METs vilkår krever, men ingenting som identifiserer deg. Tjenestene kan som alle nettsteder se
+til MET, slik METs vilkår krever, og til NVE og Kartverkets kommuneoppslag, men ingenting som identifiserer deg. Tjenestene kan som alle nettsteder se
 IP-adressen forespørselen kommer fra.</p>
 <p>Serverne våre fører tekniske logger med blant annet IP-adresse, tidspunkt og hvilken adresse som ble bedt om, for
 å holde tjenesten stabil og stoppe misbruk. Loggene brukes ikke til å kartlegge hvem som bruker appen.</p>
@@ -121,6 +134,9 @@ denne enheten. Appen sender da dette til Rescue Norway (rescuemaps.no), og på n
 valgt. Selve varslene sendes via Apples push-tjeneste (APNs), som behandler dem etter
 <a href="https://www.apple.com/legal/privacy/">Apples personvernerklæring</a>. Når Varsler-fanen er åpen, henter appen
 også valgmulighetene og listen over luftfartøy som er i lufta, uten å sende noe om deg.</p>
+<p>Widgeten RS-favoritter sender hvilke redningsskøyter du har som favoritter til Rescue Norway for å hente statusen
+deres. På iOS 26 og nyere sender appen også et eget push-token for widgeten, slik at den oppdateres når en favoritt
+endrer status. Fjerner du widgeten eller alle favorittene, ber appen serveren slette dette neste gang du åpner appen.</p>
 <p>Noen meldinger fra politiloggen har et bilde, for eksempel av en savnet person. Da henter telefonen bildet direkte
 fra <a href="https://www.politiet.no/">Politiet</a> (api.politiloggen.politiet.no), både når varselet kommer, så det
 kan vises i varselet, og når du åpner varselet i appen. Forespørselen inneholder ikke noe om deg, men Politiet kan som
@@ -132,16 +148,18 @@ kontakt oss på <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</
 <h2>Hva som lagres på enheten</h2>
 <p>Disse innstillingene og dataene lagres bare på din iPhone (og deles med widgetene og Apple Watch):</p>
 <ul>
-  <li>Valgt tema og koordinatformat.</li>
+  <li>Valgt tema, koordinatformat og valg i Kart, radar og satellitt.</li>
   <li>Siste og lagret posisjon i Koordinater.</li>
-  <li>Valgt sted for tidevann, favoritter og sist brukte steder.</li>
-  <li>Midlertidig kopi av tidevannsdata, så widgetene og klokka kan vise den. Værdata holdes bare i minnet mens appen er åpen.</li>
+  <li>Valgt sted for vær og tidevann, favoritter i Tidevann og sist brukte steder.</li>
+  <li>Favorittskøyter i RS-status, og siste status for widgeten.</li>
+  <li>Kartfliser du har sett (høyst 300 MB), så kartet kan vises uten nett.</li>
+  <li>Midlertidig kopi av tidevannsdata, så widgetene og klokka kan vise den. Vær- og farevarsler holdes bare i minnet mens appen er åpen.</li>
   <li>App Attest-nøkkelen, i den sikre brikken på enheten.</li>
   <li>Valgene i Varsler-fanen og mottatte varsler fra de siste 30 dagene (høyst 100). Eldre varsler slettes
   automatisk, og du kan tømme listen i appen.</li>
 </ul>
 <p>Valgt sted og tidevannsdata sendes mellom iPhone og Apple Watch. På klokka lagres i tillegg siste posisjon og
-valgt koordinatformat. Bortsett fra valgene for varsler (se over) sendes ingenting av dette til Rescue Norway.
+valgt koordinatformat. Bortsett fra valgene for varsler, favorittskøyter og App Attest (se over) sendes ingenting av dette til Rescue Norway.
 Sletter du appen, slettes alt.</p>
 
 <h2>Det vi ikke gjør</h2>
@@ -152,10 +170,10 @@ Sletter du appen, slettes alt.</p>
 </ul>
 
 <h2>Dine rettigheter</h2>
-<p>Rescue Norway lagrer push-tokenet og valgene dine bare hvis du har slått på varsler. Det kan du se og endre i
-Varsler-fanen, og slår du av alt, slettes det. I tillegg lagrer vi den offentlige delen av App Attest-nøkkelen og
+<p>Rescue Norway lagrer push-tokenet og valgene dine bare hvis du har slått på varsler eller bruker widgeten RS-favoritter.
+Varslene kan du se og endre i Varsler-fanen, og slår du av alt, slettes de. I tillegg lagrer vi den offentlige delen av App Attest-nøkkelen og
 tekniske logger (se over). Ingen av delene sier hvem du er.
-For data hos MET, Kartverket eller Apple gjelder deres personvernerklæringer. Har du spørsmål, kontakt oss på
+For data hos MET, NVE, Kartverket, Apple og de andre tjenestene over gjelder deres personvernerklæringer. Har du spørsmål, kontakt oss på
 <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>. Du kan også klage til
 <a href="https://www.datatilsynet.no/">Datatilsynet</a>.</p>
 
@@ -166,14 +184,14 @@ For data hos MET, Kartverket eller Apple gjelder deres personvernerklæringer. H
 
 <section id="english" lang="en">
 <h1>Privacy in SAR</h1>
-<p class="sub">Rescue Norway · Last updated 19 November 2026</p>
+<p class="sub">Rescue Norway · Last updated 30 November 2026</p>
 
 <div class="card">
   <p><strong>In short:</strong> SAR has no account, no tracking, no ads and no analytics.
-  Your location is used on your phone and is only sent to the services that provide weather,
-  tides and place names, and only while you use the app. Rescue Norway only receives what you ask for, such as the map
-  area when you view vessels or aircraft, or the start point for a drift calculation, not who you are. If you turn on
-  alerts, we store an anonymous push address for the device and what you want to be alerted about.</p>
+  Your location is used on your phone and is only sent to the services that provide weather, natural
+  hazard warnings, tides and place names, and only while you use the app. Rescue Norway only receives what you ask for, such as the map
+  area when you view vessels or aircraft, or the start point for a drift calculation, not who you are. If you turn on alerts or use the RS favourites
+  widget, we store an anonymous push address and what you want to be alerted about or follow.</p>
 </div>
 
 <h2>Who is responsible</h2>
@@ -182,27 +200,38 @@ For data hos MET, Kartverket eller Apple gjelder deres personvernerklæringer. H
 
 <h2>Location</h2>
 <p>The app asks for location access <em>while using the app</em>. It is used to show your coordinates in several
-formats and to get tides, weather forecasts and warnings where you are. The app does not use location in the
+formats and to get tides, weather forecasts and warnings (including flood, landslide and avalanche) where you are. The app does not use location in the
 background. You can turn access off at any time in Settings → Privacy &amp; Security → Location Services.
 Without location you can still enter coordinates and pick a place yourself.</p>
 
 <h2>What is sent, and to whom</h2>
 <ul>
   <li><strong>Norwegian Meteorological Institute</strong> (api.met.no): coordinates rounded to 4 decimals (about
-  10 metres) and possibly altitude, for the weather forecast and ocean currents. Warnings are downloaded as one list for all of Norway,
-  without your location.</li>
-  <li><strong>Norwegian Mapping Authority</strong> (vannstand.kartverket.no): the coordinates of the place you view
-  tides for, and map tiles for the area you view in the map tab (nautical and topographic maps).</li>
-  <li><strong>Rescue Norway</strong> (rescuemaps.no), when vessels (AIS) or aircraft (ADS-B) are turned on in the
-  map tab: the corners of the map area you are viewing. While the map is open, the app keeps a connection open to our
+  10 metres) and possibly altitude, for the weather forecast, precipitation in the next 90 minutes, waves and ocean currents.
+  This applies to the place you view the weather for, the point you choose weather for in the map tab, and the start
+  point when you open the drift calculation. Warnings, coastal and sea forecasts are downloaded as common lists, and
+  radar and satellite images for the areas you choose, without your location.</li>
+  <li><strong>Norwegian Mapping Authority</strong>: the coordinates of the place you view tides for
+  (vannstand.kartverket.no), the coordinates of the place you view the weather for, rounded to 4 decimals, to find which
+  municipality it is in (api.kartverket.no), and map tiles for the area you view in the map tab (nautical and
+  topographic maps, cache.kartverket.no).</li>
+  <li><strong>Norwegian Water Resources and Energy Directorate (NVE)</strong> (api01.nve.no): the municipality number
+  of the place you view the weather for, for flood and landslide warnings, and the coordinates rounded to 3 decimals
+  (about 100 metres), for the avalanche forecast.</li>
+  <li><strong>Rescue Norway</strong> (rescuemaps.no), when vessels (AIS), aircraft (ADS-B) or wind, waves and current are turned
+  on in the map tab: the corners of the map area you are viewing. While the map is open, the app keeps a connection open to our
   server and receives vessels, rescue boats and aircraft in that area as they change. When you move the map, the new
   area is sent. Your location is not sent.</li>
   <li><strong>Rescue Norway</strong> (rescuemaps.no), only when you ask for it in the map tab: your search text when
-  you search for vessels or aircraft, which vessel or aircraft you open a track, report or playback for and the time
-  period, the start and end point when you measure a sea route, and the start point on the map, object type, number of
+  you search for vessels or aircraft, which vessel or aircraft you open details, a photo, flight route, track, report or
+  playback for and the time period, the start and end point when you measure a sea route, and the start point on the map, object type, number of
   hours, and wind and current when you tap “Calculate drift”. Our server fetches the answer, or runs the drift
-  calculation with OpenDrift, and sends it back. We do not keep it, apart from a short cache of a few minutes and the
+  calculation with OpenDrift, and sends it back. We do not keep it, apart from temporary caches that are not linked to you (such as the photo of a vessel) and the
   technical logs (see below).</li>
+  <li><strong>Webcams and photos:</strong> the list of webcams comes from Rescue Norway without your location. When you
+  open a webcam, the phone fetches the image or video directly from the owner of the camera, such as the Norwegian
+  Public Roads Administration. If a vessel or aircraft you tap has a photo, it is fetched directly from the Norwegian
+  Society for Sea Rescue, Wikimedia Commons or planespotters.net. The requests contain nothing about you.</li>
   <li><strong>OpenStreetMap</strong> (tile.openstreetmap.org): map tiles for the area you view in the map tab when the
   OpenStreetMap layer is selected. Handled under the
   <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation privacy policy</a>.</li>
@@ -213,7 +242,7 @@ Without location you can still enter coordinates and pick a place yourself.</p>
   Norgeskart, or share coordinates, they go to the service or recipient you choose.</li>
 </ul>
 <p>The app sends all requests encrypted (HTTPS). Requests to MET include the app name and our contact address, as
-MET’s terms require, but nothing that identifies you. Like any website, these services can see the IP address a
+MET’s terms require, and so do requests to NVE and the municipality lookup, but nothing that identifies you. Like any website, these services can see the IP address a
 request comes from.</p>
 <p>Our servers keep technical logs including IP address, time and the address requested, to keep the service stable
 and stop misuse. The
@@ -249,6 +278,9 @@ who you are, but lets us send alerts to this particular device. The app then sen
 alerts themselves are delivered through Apple’s push service (APNs), handled under
 <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>. While the Alerts tab is open, the app also
 fetches the available choices and the list of aircraft currently airborne, without sending anything about you.</p>
+<p>The RS favourites widget sends which rescue boats you have as favourites to Rescue Norway to get their status. On
+iOS 26 and later the app also sends a separate push token for the widget, so it updates when a favourite changes status.
+If you remove the widget or all favourites, the app asks the server to delete this the next time you open the app.</p>
 <p>Some police log messages include an image, for example of a missing person. The phone then fetches the image
 directly from the <a href="https://www.politiet.no/">Norwegian Police</a> (api.politiloggen.politiet.no), both when the
 alert arrives, so it can be shown in the notification, and when you open the alert in the app. The request contains
@@ -259,20 +291,21 @@ To have it deleted right
 away, contact <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>.</p>
 
 <h2>What is stored on your device</h2>
-<p>Theme and coordinate format, last and saved position in Coordinates, chosen tide place, favourites and recent
-places, a temporary copy of tide data for the widgets and watch (weather data is only kept in memory while the app is open), and the App Attest key in the device’s secure chip. This stays on your iPhone, and is shared with the widgets and
+<p>Theme, coordinate format and choices in the map, radar and satellite views, last and saved position in Coordinates,
+chosen weather and tide place, tide favourites and recent places, favourite rescue boats and their latest status for the
+widget, map tiles you have viewed (at most 300 MB), a temporary copy of tide data for the widgets and watch (forecasts and warnings are only kept in memory while the app is open), and the App Attest key in the device’s secure chip. This stays on your iPhone, and is shared with the widgets and
 Apple Watch. The watch also stores its last position and chosen coordinate format. Your alert choices and alerts received in the last 30 days (at most 100) are also stored on the device; older alerts
-are deleted automatically, and you can clear the list in the app. The chosen place and tide data are sent between iPhone and Apple Watch. Apart from your alert choices (see
+are deleted automatically, and you can clear the list in the app. The chosen place and tide data are sent between iPhone and Apple Watch. Apart from your alert choices, favourite rescue boats and App Attest (see
 above), none of it is sent to Rescue Norway. Deleting the app deletes everything.</p>
 
 <h2>What we don’t do</h2>
 <p>No user account, no third-party tracking, ads or analytics, and we never sell or share information about you.</p>
 
 <h2>Your rights</h2>
-<p>Rescue Norway only stores the push token and your choices if you have turned on alerts. You can see and change them
-in the Alerts tab, and turning everything off deletes them. We also store the public part of the App Attest key and
-technical logs (see above). Neither says who you are. For data
-held by MET, the Mapping Authority or Apple, their privacy policies apply. Questions:
+<p>Rescue Norway only stores the push token and your choices if you have turned on alerts or use the RS favourites widget.
+You can see and change the alerts in the Alerts tab, and turning everything off deletes them. We also store the public part of the App Attest key and
+technical logs (see above). Neither says who you are. For data held by MET, NVE, the Mapping
+Authority, Apple and the other services above, their privacy policies apply. Questions:
 <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>. You may also complain to the Norwegian Data
 Protection Authority, <a href="https://www.datatilsynet.no/en/">Datatilsynet</a>.</p>
 </section>
