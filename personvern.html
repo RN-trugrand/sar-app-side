@@ -41,7 +41,7 @@
 <main>
 
 <h1>Personvern i SAR</h1>
-<p class="sub">Rescue Norway · Sist oppdatert 1. desember 2026</p>
+<p class="sub">Rescue Norway · Sist oppdatert 6. desember 2026</p>
 <p class="lang"><a href="#english">English version below</a></p>
 
 <div class="card">
@@ -143,6 +143,14 @@ når det ikke er fornyet på 60 dager.</p>
 fra <a href="https://www.politiet.no/">Politiet</a> (api.politiloggen.politiet.no), både når varselet kommer, så det
 kan vises i varselet, og når du åpner varselet i appen. Forespørselen inneholder ikke noe om deg, men Politiet kan som
 alle nettsteder se IP-adressen den kommer fra. Bildet ligger i varselet til du fjerner det, og lagres ikke i appen.</p>
+<p>Varsler fra politiloggen kan åpne kartet der hendelsen skjer. For å finne stedet sender serveren vår teksten i
+politimeldingen, med kommune og område, til <a href="https://www.anthropic.com/">Anthropic</a> (Claude), som plukker ut
+stedsnavnene. Serveren slår så opp navnene hos <a href="https://www.kartverket.no/">Kartverket</a> (ws.geonorge.no).
+Dette er Politiets offentlige meldinger. Ingenting om deg, din posisjon eller enheten din sendes med, og oppslaget
+gjøres én gang per hendelse, uansett hvor mange som får varselet. Stedet følger med i varselet og lagres i listen over
+mottatte varsler. Åpner du et eldre varsel som kom uten sted, sender appen hendelsens nummer i politiloggen til serveren
+vår, som henter meldingene fra Politiet og finner stedet på samme måte. Stedet er anslått fra teksten og kan være
+unøyaktig.</p>
 <p>Slår du av alt i Varsler-fanen, sletter vi tokenet og valgene dine. Sletter du appen, sier Apple
 fra at tokenet ikke lenger virker, og da sletter vi det sammen med valgene. Ønsker du at vi sletter det med en gang,
 kontakt oss på <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>.</p>
@@ -186,7 +194,7 @@ For data hos MET, NVE, Kartverket, Apple og de andre tjenestene over gjelder der
 
 <section id="english" lang="en">
 <h1>Privacy in SAR</h1>
-<p class="sub">Rescue Norway · Last updated 1 December 2026</p>
+<p class="sub">Rescue Norway · Last updated 6 December 2026</p>
 
 <div class="card">
   <p><strong>In short:</strong> SAR has no account, no tracking, no ads and no analytics.
@@ -290,6 +298,14 @@ directly from the <a href="https://www.politiet.no/">Norwegian Police</a> (api.p
 alert arrives, so it can be shown in the notification, and when you open the alert in the app. The request contains
 nothing about you, but like any website the police can see the IP address it comes from. The image stays in the
 notification until you remove it, and is not stored in the app.</p>
+<p>Police log alerts can open the map where the incident happens. To find the place, our server sends the text of
+the police message, with municipality and area, to <a href="https://www.anthropic.com/">Anthropic</a> (Claude), which
+picks out the place names. The server then looks the names up with <a href="https://www.kartverket.no/">Kartverket</a>
+(ws.geonorge.no). These are public messages from the police. Nothing about you, your location or your device is
+included, and the lookup is done once per incident, however many people get the alert. The place comes with the
+alert and is stored in the list of received alerts. If you open an older alert that arrived without a place, the app
+sends the incident’s police log number to our server, which fetches the messages from the police and finds the place
+the same way. The place is estimated from the text and may be inaccurate.</p>
 <p>If you turn everything off in the Alerts tab, we delete the token and your choices. If you delete the app, Apple tells us the token no longer works, and we delete it along with your choices.
 To have it deleted right
 away, contact <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>.</p>
