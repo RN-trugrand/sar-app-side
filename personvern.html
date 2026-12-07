@@ -41,7 +41,7 @@
 <main>
 
 <h1>Personvern i SAR</h1>
-<p class="sub">Rescue Norway · Sist oppdatert 6. desember 2026</p>
+<p class="sub">Rescue Norway · Sist oppdatert 7. desember 2026</p>
 <p class="lang"><a href="#english">English version below</a></p>
 
 <div class="card">
@@ -146,8 +146,11 @@ alle nettsteder se IP-adressen den kommer fra. Bildet ligger i varselet til du f
 <p>Varsler fra politiloggen kan åpne kartet der hendelsen skjer. For å finne stedet sender serveren vår teksten i
 politimeldingen, med kommune og område, til <a href="https://www.anthropic.com/">Anthropic</a> (Claude), som plukker ut
 stedsnavnene. Serveren slår så opp navnene hos <a href="https://www.kartverket.no/">Kartverket</a> (ws.geonorge.no).
+Nevner meldingen et veinummer, som E18 eller Rv 40, henter serveren også veinettet for den veien i kommunen fra
+<a href="https://www.vegvesen.no/">Statens vegvesen</a> (Nasjonal vegdatabank, nvdbapiles.atlas.vegvesen.no), for å
+finne kryss og punkter på veien. Dit sendes bare veinummer og kommunenummer.
 Dette er Politiets offentlige meldinger. Ingenting om deg, din posisjon eller enheten din sendes med, og oppslaget
-gjøres én gang per hendelse, uansett hvor mange som får varselet. Stedet følger med i varselet og lagres i listen over
+gjøres én gang per melding i hendelsen, uansett hvor mange som får varselet. Stedet følger med i varselet og lagres i listen over
 mottatte varsler. Åpner du et eldre varsel som kom uten sted, sender appen hendelsens nummer i politiloggen til serveren
 vår, som henter meldingene fra Politiet og finner stedet på samme måte. Stedet er anslått fra teksten og kan være
 unøyaktig.</p>
@@ -194,7 +197,7 @@ For data hos MET, NVE, Kartverket, Apple og de andre tjenestene over gjelder der
 
 <section id="english" lang="en">
 <h1>Privacy in SAR</h1>
-<p class="sub">Rescue Norway · Last updated 6 December 2026</p>
+<p class="sub">Rescue Norway · Last updated 7 December 2026</p>
 
 <div class="card">
   <p><strong>In short:</strong> SAR has no account, no tracking, no ads and no analytics.
@@ -301,8 +304,12 @@ notification until you remove it, and is not stored in the app.</p>
 <p>Police log alerts can open the map where the incident happens. To find the place, our server sends the text of
 the police message, with municipality and area, to <a href="https://www.anthropic.com/">Anthropic</a> (Claude), which
 picks out the place names. The server then looks the names up with <a href="https://www.kartverket.no/">Kartverket</a>
-(ws.geonorge.no). These are public messages from the police. Nothing about you, your location or your device is
-included, and the lookup is done once per incident, however many people get the alert. The place comes with the
+(ws.geonorge.no). If the message mentions a road number, such as E18 or Rv 40, the server also fetches the road
+network for that road in the municipality from the <a href="https://www.vegvesen.no/en/">Norwegian Public Roads
+Administration</a> (National Road Database, nvdbapiles.atlas.vegvesen.no), to find junctions and points on the road.
+Only the road number and municipality number are sent there.
+These are public messages from the police. Nothing about you, your location or your device is
+included, and the lookup is done once per message in the incident, however many people get the alert. The place comes with the
 alert and is stored in the list of received alerts. If you open an older alert that arrived without a place, the app
 sends the incident’s police log number to our server, which fetches the messages from the police and finds the place
 the same way. The place is estimated from the text and may be inaccurate.</p>
