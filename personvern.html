@@ -41,7 +41,7 @@
 <main>
 
 <h1>Personvern i SAR</h1>
-<p class="sub">Rescue Norway · Sist oppdatert 7. desember 2026</p>
+<p class="sub">Rescue Norway · Sist oppdatert 22. desember 2026</p>
 <p class="lang"><a href="#english">English version below</a></p>
 
 <div class="card">
@@ -143,9 +143,9 @@ når det ikke er fornyet på 60 dager.</p>
 fra <a href="https://www.politiet.no/">Politiet</a> (api.politiloggen.politiet.no), både når varselet kommer, så det
 kan vises i varselet, og når du åpner varselet i appen. Forespørselen inneholder ikke noe om deg, men Politiet kan som
 alle nettsteder se IP-adressen den kommer fra. Bildet ligger i varselet til du fjerner det, og lagres ikke i appen.</p>
-<p>Varsler fra politiloggen kan åpne kartet der hendelsen skjer. For å finne stedet sender serveren vår teksten i
-politimeldingen, med kommune og område, til <a href="https://www.anthropic.com/">Anthropic</a> (Claude), som plukker ut
-stedsnavnene. Serveren slår så opp navnene hos <a href="https://www.kartverket.no/">Kartverket</a> (ws.geonorge.no).
+<p>Varsler fra politiloggen kan åpne kartet der hendelsen skjer. For å finne stedet leser en lokal
+språkmodell (KI) på vår egen server teksten i politimeldingen, med kommune og område, og plukker ut stedsnavnene.
+Teksten sendes ikke til noen ekstern KI-tjeneste. Serveren slår så opp navnene hos <a href="https://www.kartverket.no/">Kartverket</a> (ws.geonorge.no).
 Nevner meldingen et veinummer, som E18 eller Rv 40, henter serveren også veinettet for den veien i kommunen fra
 <a href="https://www.vegvesen.no/">Statens vegvesen</a> (Nasjonal vegdatabank, nvdbapiles.atlas.vegvesen.no), for å
 finne kryss og punkter på veien. Dit sendes bare veinummer og kommunenummer.
@@ -197,7 +197,7 @@ For data hos MET, NVE, Kartverket, Apple og de andre tjenestene over gjelder der
 
 <section id="english" lang="en">
 <h1>Privacy in SAR</h1>
-<p class="sub">Rescue Norway · Last updated 7 December 2026</p>
+<p class="sub">Rescue Norway · Last updated 22 December 2026</p>
 
 <div class="card">
   <p><strong>In short:</strong> SAR has no account, no tracking, no ads and no analytics.
@@ -301,9 +301,9 @@ directly from the <a href="https://www.politiet.no/">Norwegian Police</a> (api.p
 alert arrives, so it can be shown in the notification, and when you open the alert in the app. The request contains
 nothing about you, but like any website the police can see the IP address it comes from. The image stays in the
 notification until you remove it, and is not stored in the app.</p>
-<p>Police log alerts can open the map where the incident happens. To find the place, our server sends the text of
-the police message, with municipality and area, to <a href="https://www.anthropic.com/">Anthropic</a> (Claude), which
-picks out the place names. The server then looks the names up with <a href="https://www.kartverket.no/">Kartverket</a>
+<p>Police log alerts can open the map where the incident happens. To find the place, a local language
+model (AI) on our own server reads the text of the police message, with municipality and area, and picks out the place
+names. The text is not sent to any external AI service. The server then looks the names up with <a href="https://www.kartverket.no/">Kartverket</a>
 (ws.geonorge.no). If the message mentions a road number, such as E18 or Rv 40, the server also fetches the road
 network for that road in the municipality from the <a href="https://www.vegvesen.no/en/">Norwegian Public Roads
 Administration</a> (National Road Database, nvdbapiles.atlas.vegvesen.no), to find junctions and points on the road.
