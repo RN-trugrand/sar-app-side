@@ -121,7 +121,7 @@ Meteorologisk institutt, tidevann fra Kartverket og meldinger fra Politiet. Spø
 er, sendes den avrundede posisjonen til dem. Oppslagene kommer fra serveren vår, så tjenestene ser ikke IP-adressen din.</p>
 <p>For å rette feil og stoppe misbruk lagrer vi spørsmålet, hvordan det ble tolket, svaret og tidspunktet i en egen
 logg. Loggen inneholder ikke IP-adresse eller posisjonen din, bare om posisjon var med, men svaret kan inneholde avstand og retning
-fra deg. Loggen har en fast størrelse, og de eldste linjene slettes når den er full. Serveren husker i tillegg hva samtalen
+fra deg. Linjene slettes automatisk etter 30 dager, eller før hvis loggen blir full. Serveren husker i tillegg hva samtalen
 handler om, for eksempel hvilket fartøy, i opptil 30 minutter. Appen husker samtalen bare mens den kjører.</p>
 <p>Ikke skriv personopplysninger eller annet sensitivt i spørsmålene. Svarene lages automatisk og kan være feil.</p>
 
@@ -298,7 +298,7 @@ police. If you ask about the weather or tides where you are, the rounded locatio
 from our server, so these services do not see your IP address.</p>
 <p>To fix errors and stop misuse, we store the question, how it was interpreted, the answer and the time in a separate
 log. The log does not contain your IP address or your location, only whether a location was included, but the answer may
-contain distance and direction from you. The log has a fixed size, and the oldest entries are deleted when it is full.
+contain distance and direction from you. Entries are deleted automatically after 30 days, or sooner if the log fills up.
 The server also remembers what the conversation is about, such as which vessel, for up to 30 minutes. The app only
 remembers the conversation while it is running.</p>
 <p>Do not include personal or other sensitive information in your questions. The answers are generated automatically
