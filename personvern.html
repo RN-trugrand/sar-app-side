@@ -47,7 +47,7 @@
 <div class="card">
   <p><strong>Kort fortalt:</strong> SAR har ingen konto, ingen sporing, ingen reklame og ingen analyseverktøy.
   Posisjonen din brukes på telefonen, og sendes bare til tjenestene som leverer vær, naturfarevarsler, tidevann og stedsnavn, og bare
-  når du bruker appen. Rescue Norway mottar bare det du ber om, for eksempel kartutsnittet når du ser på fartøy eller
+  når du bruker appen. Spør du assistenten, får serveren vår en omtrentlig posisjon. Rescue Norway mottar bare det du ber om, for eksempel kartutsnittet når du ser på fartøy eller
   fly, eller startpunktet for en drivberegning, ikke hvem du er. Slår du på varsler eller bruker widgeten RS-favoritter, lagrer vi en anonym
   push-adresse og hva du vil varsles om eller følge.</p>
 </div>
@@ -58,7 +58,8 @@ Spørsmål om personvern kan sendes til <a href="mailto:sarapp@rescuenorway.no">
 
 <h2>Posisjon</h2>
 <p>Appen ber om tilgang til posisjon <em>mens appen er i bruk</em>. Posisjonen brukes til å vise koordinatene dine
-i ulike formater, og til å hente tidevann, værvarsel og farevarsler (også flom, jordskred og snøskred) der du er. Appen bruker ikke posisjon i
+i ulike formater, og til å hente tidevann, værvarsel og farevarsler (også flom, jordskred og snøskred) der du er. Den brukes også når du spør
+assistenten (se under). Appen bruker ikke posisjon i
 bakgrunnen. Du kan når som helst slå av tilgangen i Innstillinger → Personvern og sikkerhet → Stedstjenester.
 Uten posisjon kan du fortsatt skrive inn koordinater og velge sted selv.</p>
 
@@ -105,6 +106,24 @@ til MET, slik METs vilkår krever, og til NVE og Kartverkets kommuneoppslag, men
 IP-adressen forespørselen kommer fra.</p>
 <p>Serverne våre fører tekniske logger med blant annet IP-adresse, tidspunkt og hvilken adresse som ble bedt om, for
 å holde tjenesten stabil og stoppe misbruk. Loggene brukes ikke til å kartlegge hvem som bruker appen.</p>
+
+<h2>Assistenten</h2>
+<p>Assistenten svarer på spørsmål om blant annet fly, fartøy, redningsskøyter, politiloggen, vær og tidevann. Når du
+stiller et spørsmål, sender appen dette til Rescue Norway (rescuemaps.no):</p>
+<ul>
+  <li>Spørsmålet, og de siste spørsmålene og svarene i samtalen (høyst seks), så oppfølgingsspørsmål blir forstått.</li>
+  <li>Posisjonen din, avrundet til 3 desimaler (omtrent 100 meter), for å svare på hva som er i nærheten og hvor langt
+  unna noe er. Den sendes bare hvis du allerede har gitt appen tilgang til posisjon.</li>
+</ul>
+<p>Spørsmålet tolkes av en lokal språkmodell (KI) på vår egen server, og sendes ikke til noen ekstern KI-tjeneste.
+For å finne svaret kan serveren slå opp steder du nevner hos Kartverket, og hente vær og farevarsler fra
+Meteorologisk institutt, tidevann fra Kartverket og meldinger fra Politiet. Spør du om været eller tidevannet der du
+er, sendes den avrundede posisjonen til dem. Oppslagene kommer fra serveren vår, så tjenestene ser ikke IP-adressen din.</p>
+<p>For å rette feil og stoppe misbruk lagrer vi spørsmålet, hvordan det ble tolket, svaret og tidspunktet i en egen
+logg. Loggen inneholder ikke IP-adresse eller posisjonen din, bare om posisjon var med, men svaret kan inneholde avstand og retning
+fra deg. Loggen har en fast størrelse, og de eldste linjene slettes når den er full. Serveren husker i tillegg hva samtalen
+handler om, for eksempel hvilket fartøy, i opptil 30 minutter. Appen husker samtalen bare mens den kjører.</p>
+<p>Ikke skriv personopplysninger eller annet sensitivt i spørsmålene. Svarene lages automatisk og kan være feil.</p>
 
 <h2>Apple Watch</h2>
 <p>SAR på Apple Watch ber om tilgang til posisjon mens appen er åpen på klokka. Posisjonen vises som koordinat, og
@@ -184,8 +203,8 @@ Sletter du appen, slettes alt.</p>
 
 <h2>Dine rettigheter</h2>
 <p>Rescue Norway lagrer push-tokenet og valgene dine bare hvis du har slått på varsler eller bruker widgeten RS-favoritter.
-Varslene kan du se og endre i Varsler-fanen, og slår du av alt, slettes de. I tillegg lagrer vi den offentlige delen av App Attest-nøkkelen og
-tekniske logger (se over). Ingen av delene sier hvem du er.
+Varslene kan du se og endre i Varsler-fanen, og slår du av alt, slettes de. I tillegg lagrer vi den offentlige delen av App Attest-nøkkelen,
+tekniske logger og spørsmål til assistenten (se over). Vi kobler ikke noe av dette til hvem du er.
 For data hos MET, NVE, Kartverket, Apple og de andre tjenestene over gjelder deres personvernerklæringer. Har du spørsmål, kontakt oss på
 <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>. Du kan også klage til
 <a href="https://www.datatilsynet.no/">Datatilsynet</a>.</p>
@@ -202,7 +221,8 @@ For data hos MET, NVE, Kartverket, Apple og de andre tjenestene over gjelder der
 <div class="card">
   <p><strong>In short:</strong> SAR has no account, no tracking, no ads and no analytics.
   Your location is used on your phone and is only sent to the services that provide weather, natural
-  hazard warnings, tides and place names, and only while you use the app. Rescue Norway only receives what you ask for, such as the map
+  hazard warnings, tides and place names, and only while you use the app. If you ask the assistant, our server receives an approximate
+  location. Rescue Norway only receives what you ask for, such as the map
   area when you view vessels or aircraft, or the start point for a drift calculation, not who you are. If you turn on alerts or use the RS favourites
   widget, we store an anonymous push address and what you want to be alerted about or follow.</p>
 </div>
@@ -213,7 +233,8 @@ For data hos MET, NVE, Kartverket, Apple og de andre tjenestene over gjelder der
 
 <h2>Location</h2>
 <p>The app asks for location access <em>while using the app</em>. It is used to show your coordinates in several
-formats and to get tides, weather forecasts and warnings (including flood, landslide and avalanche) where you are. The app does not use location in the
+formats and to get tides, weather forecasts and warnings (including flood, landslide and avalanche) where you are. It is also used
+when you ask the assistant (see below). The app does not use location in the
 background. You can turn access off at any time in Settings → Privacy &amp; Security → Location Services.
 Without location you can still enter coordinates and pick a place yourself.</p>
 
@@ -260,6 +281,28 @@ request comes from.</p>
 <p>Our servers keep technical logs including IP address, time and the address requested, to keep the service stable
 and stop misuse. The
 logs are not used to map who uses the app.</p>
+
+<h2>The assistant</h2>
+<p>The assistant answers questions about aircraft, vessels, rescue boats, the police log, weather, tides and more. When
+you ask a question, the app sends the following to Rescue Norway (rescuemaps.no):</p>
+<ul>
+  <li>The question, and the latest questions and answers in the conversation (at most six), so follow-up questions are
+  understood.</li>
+  <li>Your location, rounded to 3 decimals (about 100 metres), to answer what is nearby and how far away something is.
+  It is only sent if you have already given the app access to your location.</li>
+</ul>
+<p>The question is interpreted by a local language model (AI) on our own server, and is not sent to any external AI
+service. To find the answer, the server may look up places you mention with the Norwegian Mapping Authority, and fetch
+weather and warnings from the Norwegian Meteorological Institute, tides from the Mapping Authority and messages from the
+police. If you ask about the weather or tides where you are, the rounded location is sent to them. The requests come
+from our server, so these services do not see your IP address.</p>
+<p>To fix errors and stop misuse, we store the question, how it was interpreted, the answer and the time in a separate
+log. The log does not contain your IP address or your location, only whether a location was included, but the answer may
+contain distance and direction from you. The log has a fixed size, and the oldest entries are deleted when it is full.
+The server also remembers what the conversation is about, such as which vessel, for up to 30 minutes. The app only
+remembers the conversation while it is running.</p>
+<p>Do not include personal or other sensitive information in your questions. The answers are generated automatically
+and may be wrong.</p>
 
 <h2>Apple Watch</h2>
 <p>SAR on Apple Watch asks for location access while the app is open on the watch. The location is shown as a
@@ -330,8 +373,8 @@ above), none of it is sent to Rescue Norway. Deleting the app deletes everything
 
 <h2>Your rights</h2>
 <p>Rescue Norway only stores the push token and your choices if you have turned on alerts or use the RS favourites widget.
-You can see and change the alerts in the Alerts tab, and turning everything off deletes them. We also store the public part of the App Attest key and
-technical logs (see above). Neither says who you are. For data held by MET, NVE, the Mapping
+You can see and change the alerts in the Alerts tab, and turning everything off deletes them. We also store the public part of the App Attest key,
+technical logs and questions to the assistant (see above). We do not link any of this to who you are. For data held by MET, NVE, the Mapping
 Authority, Apple and the other services above, their privacy policies apply. Questions:
 <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>. You may also complain to the Norwegian Data
 Protection Authority, <a href="https://www.datatilsynet.no/en/">Datatilsynet</a>.</p>
