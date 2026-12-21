@@ -145,7 +145,7 @@ denne enheten. Appen sender da dette til Rescue Norway (rescuemaps.no), og på n
 <ul>
   <li>Push-tokenet, og om appen er en testversjon eller vanlig versjon.</li>
   <li>Hva du vil varsles om: hvilke luftfartøy du følger, politidistrikter og hendelsestyper fra politiloggen,
-  og redningsskøyte-stasjoner og statuser.</li>
+  distrikter, land eller sjø og om du vil ha oppdateringer fra Redningsloggen, og redningsskøyte-stasjoner og statuser.</li>
   <li>For tidevannsvarsler: navn og posisjon for favorittene i Tidevann som du slår på varsler for. Serveren
   henter vannstandsvarsel fra Kartverket for disse stedene, uten noe som identifiserer deg.</li>
 </ul>
@@ -173,6 +173,15 @@ gjøres én gang per melding i hendelsen, uansett hvor mange som får varselet. 
 mottatte varsler. Åpner du et eldre varsel som kom uten sted, sender appen hendelsens nummer i politiloggen til serveren
 vår, som henter meldingene fra Politiet og finner stedet på samme måte. Stedet er anslått fra teksten og kan være
 unøyaktig.</p>
+<p>Varsler fra Redningsloggen bygger på de offentlige meldingene fra
+<a href="https://www.hovedredningssentralen.no/redningsloggen/">Hovedredningssentralen (HRS)</a>. Serveren vår henter
+loggen derfra og sender varsel til dem som har valgt distriktet. HRS får ikke vite hvem som følger loggen, eller hva du
+har valgt. Også disse varslene kan åpne kartet der hendelsen skjer. Serveren slår opp stedsnavnet i tittelen hos
+Kartverket (ws.geonorge.no), sammen med fylket. Gir ikke tittelen et sikkert sted, leser den lokale språkmodellen
+teksten på samme måte som for politiloggen, og den sendes ikke til noen ekstern KI-tjeneste. Ingenting om deg, din
+posisjon eller enheten din er med i oppslagene. Stedet følger med i varselet, er anslått og kan være unøyaktig. Finner
+vi ikke et sikkert sted, kommer varselet uten kart. Velger du «Åpne hendelsen hos HRS», åpnes nettsiden deres, og HRS
+kan som alle nettsteder se IP-adressen din.</p>
 <p>Slår du av alt i Varsler-fanen, sletter vi tokenet og valgene dine. Sletter du appen, sier Apple
 fra at tokenet ikke lenger virker, og da sletter vi det sammen med valgene. Ønsker du at vi sletter det med en gang,
 kontakt oss på <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>.</p>
@@ -325,7 +334,8 @@ who you are, but lets us send alerts to this particular device. The app then sen
 <ul>
   <li>The push token, and whether the app is a test build or the regular version.</li>
   <li>What you want to be alerted about: which aircraft you follow, police districts and incident types from the police
-  log, and rescue boat stations and statuses.</li>
+  log, districts, land or sea and whether you want updates from the rescue log (Redningsloggen), and rescue boat
+  stations and statuses.</li>
   <li>For tide alerts: the name and position of the favourites in Tides that you turn alerts on for. The server
   fetches water level forecasts from the Norwegian Mapping Authority for these places, without anything that
   identifies you.</li>
@@ -356,6 +366,15 @@ included, and the lookup is done once per message in the incident, however many 
 alert and is stored in the list of received alerts. If you open an older alert that arrived without a place, the app
 sends the incident’s police log number to our server, which fetches the messages from the police and finds the place
 the same way. The place is estimated from the text and may be inaccurate.</p>
+<p>Rescue log alerts are based on the public messages from the
+<a href="https://www.hovedredningssentralen.no/redningsloggen/">Joint Rescue Coordination Centres (JRCC Norway)</a>.
+Our server fetches the log from them and alerts those who have chosen the district. JRCC Norway does not learn who follows the
+log or what you have chosen. These alerts can also open the map where the incident happens. The server looks up the
+place name in the title with Kartverket (ws.geonorge.no), together with the county. If the title does not give a
+certain place, the local language model reads the text in the same way as for the police log, and it is not sent to any
+external AI service. Nothing about you, your location or your device is included in the lookups. The place comes with
+the alert, is estimated and may be inaccurate. If we cannot find a certain place, the alert arrives without a map.
+If you choose “Open the incident at JRCC Norway”, their website opens, and like any website they can see your IP address.</p>
 <p>If you turn everything off in the Alerts tab, we delete the token and your choices. If you delete the app, Apple tells us the token no longer works, and we delete it along with your choices.
 To have it deleted right
 away, contact <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>.</p>
