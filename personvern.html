@@ -41,7 +41,7 @@
 <main>
 
 <h1>Personvern i SAR</h1>
-<p class="sub">Rescue Norway · Sist oppdatert 22. desember 2026</p>
+<p class="sub">Rescue Norway · Sist oppdatert 24. desember 2026</p>
 <p class="lang"><a href="#english">English version below</a></p>
 
 <div class="card">
@@ -88,10 +88,14 @@ Uten posisjon kan du fortsatt skrive inn koordinater og velge sted selv.</p>
   «Beregn drift». Serveren vår henter svaret, eller kjører drivberegningen med OpenDrift, og sender det tilbake.
   Vi tar ikke vare på det, bortsett fra midlertidige hurtigbuffere som ikke er knyttet til deg (for eksempel bildet av et fartøy) og de
   tekniske loggene (se under).</li>
+  <li><strong>Veimeldinger:</strong> når veilaget er slått på i Kart, henter appen en felles liste for hele landet fra Rescue
+  Norway hvert minutt, med stengte veier og tunneler, ulykker, ras og kolonnekjøring. Verken posisjonen din eller kartutsnittet sendes.
+  Serveren vår henter meldingene fra <a href="https://www.vegvesen.no/">Statens vegvesen</a>, uten noe om deg.</li>
   <li><strong>Webkameraer og bilder:</strong> listen over webkameraer hentes fra Rescue Norway uten posisjon. Åpner du et
-  webkamera, henter telefonen bilde eller video direkte fra eieren av kameraet, for eksempel Statens vegvesen. Har et
+  webkamera, henter telefonen bilde eller video direkte fra eieren av kameraet, for eksempel Statens vegvesen. Åpner du en
+  veimelding, hentes bilder fra de nærmeste kameraene på samme måte. Telefonen finner selv ut hvilke som er nærmest. Har et
   fartøy eller fly du trykker på et bilde, hentes det direkte fra Redningsselskapet, Wikimedia Commons eller
-  planespotters.net. Forespørslene inneholder ikke noe om deg.</li>
+  planespotters.net. Forespørslene inneholder ikke noe om deg, men eieren kan som alle nettsteder se IP-adressen din.</li>
   <li><strong><a href="https://www.openstreetmap.org/">OpenStreetMap</a></strong> (tile.openstreetmap.org): kartfliser
   for området du ser på i Kart-fanen når OpenStreetMap-laget er valgt. Behandles etter
   <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundations personvernerklæring</a>.</li>
@@ -108,7 +112,7 @@ IP-adressen forespørselen kommer fra.</p>
 å holde tjenesten stabil og stoppe misbruk. Loggene brukes ikke til å kartlegge hvem som bruker appen.</p>
 
 <h2>Assistenten</h2>
-<p>Assistenten svarer på spørsmål om blant annet fly, fartøy, redningsskøyter, politiloggen, vær og tidevann. Når du
+<p>Assistenten svarer på spørsmål om blant annet fly, fartøy, redningsskøyter, politiloggen, veimeldinger, vær og tidevann. Når du
 stiller et spørsmål, sender appen dette til Rescue Norway (rescuemaps.no):</p>
 <ul>
   <li>Spørsmålet, og de siste spørsmålene og svarene i samtalen (høyst seks), så oppfølgingsspørsmål blir forstått.</li>
@@ -118,7 +122,9 @@ stiller et spørsmål, sender appen dette til Rescue Norway (rescuemaps.no):</p>
 <p>Spørsmålet tolkes av en lokal språkmodell (KI) på vår egen server, og sendes ikke til noen ekstern KI-tjeneste.
 For å finne svaret kan serveren slå opp steder du nevner hos Kartverket, og hente vær og farevarsler fra
 Meteorologisk institutt, tidevann fra Kartverket og meldinger fra Politiet. Spør du om været eller tidevannet der du
-er, sendes den avrundede posisjonen til dem. Oppslagene kommer fra serveren vår, så tjenestene ser ikke IP-adressen din.</p>
+er, sendes den avrundede posisjonen til dem. Spør du om stengte
+veier, svarer serveren ut fra veimeldingene den allerede har hentet, og posisjonen din sendes ikke til Statens vegvesen.
+Oppslagene kommer fra serveren vår, så tjenestene ser ikke IP-adressen din.</p>
 <p>For å rette feil og stoppe misbruk lagrer vi spørsmålet, hvordan det ble tolket, svaret og tidspunktet i en egen
 logg. Loggen inneholder ikke IP-adresse eller posisjonen din, bare om posisjon var med, men svaret kan inneholde avstand og retning
 fra deg. Linjene slettes automatisk etter 30 dager, eller før hvis loggen blir full. Serveren husker i tillegg hva samtalen
@@ -168,6 +174,8 @@ Teksten sendes ikke til noen ekstern KI-tjeneste. Serveren slår så opp navnene
 Nevner meldingen et veinummer, som E18 eller Rv 40, henter serveren også veinettet for den veien i kommunen fra
 <a href="https://www.vegvesen.no/">Statens vegvesen</a> (Nasjonal vegdatabank, nvdbapiles.atlas.vegvesen.no), for å
 finne kryss og punkter på veien. Dit sendes bare veinummer og kommunenummer.
+Gjelder meldingen en trafikkulykke, sammenligner serveren den med ulykkene i veimeldingene fra Statens vegvesen. Er det
+samme ulykke, brukes punktet derfra. Sammenligningen skjer på vår egen server, og politimeldingen sendes ikke til Statens vegvesen.
 Dette er Politiets offentlige meldinger. Ingenting om deg, din posisjon eller enheten din sendes med, og oppslaget
 gjøres én gang per melding i hendelsen, uansett hvor mange som får varselet. Stedet følger med i varselet og lagres i listen over
 mottatte varsler. Åpner du et eldre varsel som kom uten sted, sender appen hendelsens nummer i politiloggen til serveren
@@ -225,7 +233,7 @@ For data hos MET, NVE, Kartverket, Apple og de andre tjenestene over gjelder der
 
 <section id="english" lang="en">
 <h1>Privacy in SAR</h1>
-<p class="sub">Rescue Norway · Last updated 22 December 2026</p>
+<p class="sub">Rescue Norway · Last updated 24 December 2026</p>
 
 <div class="card">
   <p><strong>In short:</strong> SAR has no account, no tracking, no ads and no analytics.
@@ -271,10 +279,16 @@ Without location you can still enter coordinates and pick a place yourself.</p>
   hours, and wind and current when you tap “Calculate drift”. Our server fetches the answer, or runs the drift
   calculation with OpenDrift, and sends it back. We do not keep it, apart from temporary caches that are not linked to you (such as the photo of a vessel) and the
   technical logs (see below).</li>
+  <li><strong>Road reports:</strong> when the road layer is on in the map tab, the app fetches one common list for the whole
+  country from Rescue Norway every minute, with closed roads and tunnels, accidents, landslides and convoy driving. Neither your
+  location nor the map area is sent. Our server gets the reports from the <a href="https://www.vegvesen.no/en/">Norwegian
+  Public Roads Administration</a>, without anything about you.</li>
   <li><strong>Webcams and photos:</strong> the list of webcams comes from Rescue Norway without your location. When you
   open a webcam, the phone fetches the image or video directly from the owner of the camera, such as the Norwegian
-  Public Roads Administration. If a vessel or aircraft you tap has a photo, it is fetched directly from the Norwegian
-  Society for Sea Rescue, Wikimedia Commons or planespotters.net. The requests contain nothing about you.</li>
+  Public Roads Administration. If you open a road report, images from the nearest cameras are fetched the same way. The
+  phone itself works out which ones are nearest. If a vessel or aircraft you tap has a photo, it is fetched directly from the Norwegian
+  Society for Sea Rescue, Wikimedia Commons or planespotters.net. The requests contain nothing about you, but like any
+  website the owner can see your IP address.</li>
   <li><strong>OpenStreetMap</strong> (tile.openstreetmap.org): map tiles for the area you view in the map tab when the
   OpenStreetMap layer is selected. Handled under the
   <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation privacy policy</a>.</li>
@@ -292,7 +306,7 @@ and stop misuse. The
 logs are not used to map who uses the app.</p>
 
 <h2>The assistant</h2>
-<p>The assistant answers questions about aircraft, vessels, rescue boats, the police log, weather, tides and more. When
+<p>The assistant answers questions about aircraft, vessels, rescue boats, the police log, road reports, weather, tides and more. When
 you ask a question, the app sends the following to Rescue Norway (rescuemaps.no):</p>
 <ul>
   <li>The question, and the latest questions and answers in the conversation (at most six), so follow-up questions are
@@ -303,7 +317,9 @@ you ask a question, the app sends the following to Rescue Norway (rescuemaps.no)
 <p>The question is interpreted by a local language model (AI) on our own server, and is not sent to any external AI
 service. To find the answer, the server may look up places you mention with the Norwegian Mapping Authority, and fetch
 weather and warnings from the Norwegian Meteorological Institute, tides from the Mapping Authority and messages from the
-police. If you ask about the weather or tides where you are, the rounded location is sent to them. The requests come
+police. If you ask about the weather or tides where you are, the rounded location is sent to them. If you ask about
+closed roads, the server answers from the road reports it has already fetched, and your location is not sent to the
+Public Roads Administration. The requests come
 from our server, so these services do not see your IP address.</p>
 <p>To fix errors and stop misuse, we store the question, how it was interpreted, the answer and the time in a separate
 log. The log does not contain your IP address or your location, only whether a location was included, but the answer may
@@ -361,6 +377,9 @@ names. The text is not sent to any external AI service. The server then looks th
 network for that road in the municipality from the <a href="https://www.vegvesen.no/en/">Norwegian Public Roads
 Administration</a> (National Road Database, nvdbapiles.atlas.vegvesen.no), to find junctions and points on the road.
 Only the road number and municipality number are sent there.
+If the message is about a traffic accident, the server compares it with the accidents in the road reports from the Public
+Roads Administration. If it is the same accident, the point from there is used. The comparison is done on our own server, and
+the police message is not sent to the Public Roads Administration.
 These are public messages from the police. Nothing about you, your location or your device is
 included, and the lookup is done once per message in the incident, however many people get the alert. The place comes with the
 alert and is stored in the list of received alerts. If you open an older alert that arrived without a place, the app
