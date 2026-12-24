@@ -123,7 +123,9 @@ stiller et spørsmål, sender appen dette til Rescue Norway (rescuemaps.no):</p>
 For å finne svaret kan serveren slå opp steder du nevner hos Kartverket, og hente vær og farevarsler fra
 Meteorologisk institutt, tidevann fra Kartverket og meldinger fra Politiet. Spør du om været eller tidevannet der du
 er, sendes den avrundede posisjonen til dem. Spør du om stengte
-veier, svarer serveren ut fra veimeldingene den allerede har hentet, og posisjonen din sendes ikke til Statens vegvesen.
+veier, svarer serveren ut fra veimeldingene den allerede har hentet. Spør du om en kjørerute, for eksempel mellom to byer, sender
+serveren stedene til Statens vegvesen for å få ruten. Posisjonen din sendes dit, avrundet til 3 desimaler, bare når ruten starter
+der du er, som i «er veien til Hamar åpen?».
 Oppslagene kommer fra serveren vår, så tjenestene ser ikke IP-adressen din.</p>
 <p>For å rette feil og stoppe misbruk lagrer vi spørsmålet, hvordan det ble tolket, svaret og tidspunktet i en egen
 logg. Loggen inneholder ikke IP-adresse eller posisjonen din, bare om posisjon var med, men svaret kan inneholde avstand og retning
@@ -318,8 +320,9 @@ you ask a question, the app sends the following to Rescue Norway (rescuemaps.no)
 service. To find the answer, the server may look up places you mention with the Norwegian Mapping Authority, and fetch
 weather and warnings from the Norwegian Meteorological Institute, tides from the Mapping Authority and messages from the
 police. If you ask about the weather or tides where you are, the rounded location is sent to them. If you ask about
-closed roads, the server answers from the road reports it has already fetched, and your location is not sent to the
-Public Roads Administration. The requests come
+closed roads, the server answers from the road reports it has already fetched. If you ask about a driving route, such as
+between two towns, the server sends the places to the Public Roads Administration to get the route. Your location is sent
+there, rounded to 3 decimals, only when the route starts where you are, as in “is the road to Hamar open?”. The requests come
 from our server, so these services do not see your IP address.</p>
 <p>To fix errors and stop misuse, we store the question, how it was interpreted, the answer and the time in a separate
 log. The log does not contain your IP address or your location, only whether a location was included, but the answer may
