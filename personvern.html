@@ -41,7 +41,7 @@
 <main>
 
 <h1>Personvern i SAR</h1>
-<p class="sub">Rescue Norway · Sist oppdatert 24. desember 2026</p>
+<p class="sub">Rescue Norway · Sist oppdatert 28. desember 2026</p>
 <p class="lang"><a href="#english">English version below</a></p>
 
 <div class="card">
@@ -53,14 +53,18 @@
 </div>
 
 <h2>Hvem er ansvarlig</h2>
-<p>Rescue Norway er ansvarlig for appen SAR (iPhone, iPad, Apple Watch og widgeter).
+<p>Rescue Norway er ansvarlig for appen SAR (iPhone, iPad, Apple Watch, widgeter og Android).
 Spørsmål om personvern kan sendes til <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>.</p>
+<p>Erklæringen gjelder alle utgavene. På Android finnes foreløpig Kart med fartøy og fly, Tidevann, Vær, Koordinater og
+Varsler. Det som står om assistenten, søk etter fartøy og fly, spor, rapport, avspilling, sjørute, drivberegning, veimeldinger,
+webkameraer, bilder av fartøy og fly, vind, bølger og strøm i kartet, klokka og widgeter, gjelder derfor bare iPhone, iPad og Apple Watch.</p>
 
 <h2>Posisjon</h2>
 <p>Appen ber om tilgang til posisjon <em>mens appen er i bruk</em>. Posisjonen brukes til å vise koordinatene dine
 i ulike formater, og til å hente tidevann, værvarsel og farevarsler (også flom, jordskred og snøskred) der du er. Den brukes også når du spør
 assistenten (se under). Appen bruker ikke posisjon i
-bakgrunnen. Du kan når som helst slå av tilgangen i Innstillinger → Personvern og sikkerhet → Stedstjenester.
+bakgrunnen. Du kan når som helst slå av tilgangen i Innstillinger → Personvern og sikkerhet → Stedstjenester på iPhone, eller i Innstillinger → Apper → SAR → Tillatelser
+på Android. På Android kan du også velge å gi bare omtrentlig posisjon.
 Uten posisjon kan du fortsatt skrive inn koordinater og velge sted selv.</p>
 
 <h2>Hva som sendes, og til hvem</h2>
@@ -99,11 +103,13 @@ Uten posisjon kan du fortsatt skrive inn koordinater og velge sted selv.</p>
   <li><strong><a href="https://www.openstreetmap.org/">OpenStreetMap</a></strong> (tile.openstreetmap.org): kartfliser
   for området du ser på i Kart-fanen når OpenStreetMap-laget er valgt. Behandles etter
   <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundations personvernerklæring</a>.</li>
-  <li><strong>Apple</strong>: posisjonen din og det du skriver i stedssøket, for stedsnavn øverst i værfanen og søk
+  <li><strong>Kartverket, på Android</strong> (ws.geonorge.no): koordinatene til stedet du ser været for, avrundet til 4 desimaler, for
+  stedsnavnet øverst i værfanen, og det du skriver når du søker etter steder.</li>
+  <li><strong>Apple, på iPhone og iPad</strong>: posisjonen din og det du skriver i stedssøket, for stedsnavn øverst i værfanen og søk
   etter steder i vær- og tidevannsfanen. Satellittkartet i Kart-fanen hentes også fra Apple. Behandles etter <a href="https://www.apple.com/legal/privacy/">Apples
   personvernerklæring</a>.</li>
-  <li><strong>Kart og deling, bare når du velger det:</strong> åpner du en posisjon i Apple Kart, Google Maps eller
-  Norgeskart, eller deler koordinater, går de til tjenesten eller mottakeren du velger.</li>
+  <li><strong>Kart og deling, bare når du velger det:</strong> åpner du en posisjon i Apple Kart, Google Maps, Norgeskart
+  eller en annen kartapp, eller deler koordinater, går de til tjenesten eller mottakeren du velger.</li>
 </ul>
 <p>Appen sender alle forespørsler kryptert (HTTPS). Appen sender med navnet på appen og vår kontaktadresse
 til MET, slik METs vilkår krever, og til NVE og Kartverkets kommuneoppslag, men ingenting som identifiserer deg. Tjenestene kan som alle nettsteder se
@@ -139,28 +145,39 @@ klokka henter værvarsel og farevarsler fra <a href="https://www.met.no/">Meteor
 koordinatene avrundet til 4 desimaler, på samme måte som telefonen. Siste posisjon lagres på klokka, så
 komplikasjonen på urskiven kan vise den. Den sendes ikke til Rescue Norway.</p>
 
-<h2>Sikring av tjenesten (App Attest)</h2>
-<p>For å stoppe falske forespørsler som utgir seg for å være SAR, bruker appen Apples App Attest. Første gang lager
+<h2>Sikring av tjenesten (App Attest og Play Integrity)</h2>
+<p>For å stoppe falske forespørsler som utgir seg for å være SAR, bruker appen på iPhone og iPad Apples App Attest. Første gang lager
 appen en nøkkel i den sikre brikken på enheten, og Apple bekrefter at den tilhører den ekte SAR-appen. Serverne våre
 lagrer den offentlige delen av nøkkelen og en teller, og sjekker signaturen på forespørslene fra appen. Nøkkelen sier
 ikke hvem du er, er laget bare for SAR og kan ikke brukes til å følge deg i andre apper. Apple behandler sin del etter
 <a href="https://www.apple.com/legal/privacy/">Apples personvernerklæring</a>.</p>
+<p>På Android bruker appen Google Play Integrity. Når du slår på fartøy eller fly i Kart, eller åpner Varsler, ber appen Google Play om
+et bevis på at det er den ekte SAR-appen på en ekte Android-enhet. Google bruker da opplysninger om appen og enheten, og om
+appen er hentet fra Google Play med kontoen på enheten. Vi får bare svaret på kontrollen, ikke hvem du er eller hvilken konto du har.
+Appen sender beviset til serverne våre sammen med et tilfeldig nummer som er laget for denne installasjonen.
+Serverne våre får beviset kontrollert hos Google, og gir appen en tilgang som varer i en time. Verken beviset eller nummeret lagres på serverne.
+Google behandler sin del etter <a href="https://policies.google.com/privacy">Googles personvernerklæring</a>.</p>
 
 <h2>Varsler</h2>
-<p>Varsler er av til du slår på noe i Varsler-fanen. Første gang ber appen om lov til å vise varsler. Sier du ja, gir
-Apple appen en push-adresse (et token) for enheten. Tokenet sier ikke hvem du er, men lar oss sende varsler til akkurat
+<p>Varsler er av til du slår på noe i Varsler (på Android under Mer). Første gang ber appen om lov til å vise varsler. Sier du ja, gir
+Apple (iPhone og iPad) eller Google (Android) appen en push-adresse (et token) for enheten. Tokenet sier ikke hvem du er, men lar oss sende varsler til akkurat
 denne enheten. Appen sender da dette til Rescue Norway (rescuemaps.no), og på nytt hver gang du endrer valgene:</p>
 <ul>
-  <li>Push-tokenet, og om appen er en testversjon eller vanlig versjon.</li>
+  <li>Push-tokenet, og om det gjelder iPhone/iPad eller Android. Fra iPhone og iPad også om appen er en testversjon eller vanlig versjon.</li>
   <li>Hva du vil varsles om: hvilke luftfartøy du følger, politidistrikter og hendelsestyper fra politiloggen,
   distrikter, land eller sjø og om du vil ha oppdateringer fra Redningsloggen, og redningsskøyte-stasjoner og statuser.</li>
   <li>For tidevannsvarsler: navn og posisjon for favorittene i Tidevann som du slår på varsler for. Serveren
   henter vannstandsvarsel fra Kartverket for disse stedene, uten noe som identifiserer deg.</li>
 </ul>
 <p>Serveren lagrer dette sammen med tidspunktet for siste endring, og bruker det bare til å sende deg varslene du har
-valgt. Selve varslene sendes via Apples push-tjeneste (APNs), som behandler dem etter
+valgt. Til iPhone og iPad sendes varslene via Apples push-tjeneste (APNs), som behandler dem etter
 <a href="https://www.apple.com/legal/privacy/">Apples personvernerklæring</a>. Når Varsler-fanen er åpen, henter appen
 også valgmulighetene og listen over luftfartøy som er i lufta, uten å sende noe om deg.</p>
+<p>Til Android sendes varslene via Googles push-tjeneste, Firebase Cloud Messaging. Google får da push-tokenet, innholdet i varselet,
+et tilfeldig nummer for installasjonen (Firebase-ID) og tekniske opplysninger som hvilken versjon av appen du har.
+Tokenet og Firebase-ID-en lages først når du har slått på et varsel og sagt ja til varsler. Vi bruker ikke Googles analyse- eller
+reklameverktøy. Google kan behandle opplysningene utenfor EØS. Se
+<a href="https://firebase.google.com/support/privacy">Firebase og personvern</a> og <a href="https://policies.google.com/privacy">Googles personvernerklæring</a>.</p>
 <p>Widgeten RS-favoritter sender hvilke redningsskøyter du har som favoritter til Rescue Norway for å hente statusen
 deres. På iOS 26 og nyere sender appen også et eget push-token for widgeten, slik at den oppdateres når en favoritt
 endrer status. Fjerner du widgeten eller alle favorittene, ber appen serveren slette dette neste gang du åpner appen.
@@ -192,12 +209,12 @@ teksten på samme måte som for politiloggen, og den sendes ikke til noen ekster
 posisjon eller enheten din er med i oppslagene. Stedet følger med i varselet, er anslått og kan være unøyaktig. Finner
 vi ikke et sikkert sted, kommer varselet uten kart. Velger du «Åpne hendelsen hos HRS», åpnes nettsiden deres, og HRS
 kan som alle nettsteder se IP-adressen din.</p>
-<p>Slår du av alt i Varsler-fanen, sletter vi tokenet og valgene dine. Sletter du appen, sier Apple
-fra at tokenet ikke lenger virker, og da sletter vi det sammen med valgene. Ønsker du at vi sletter det med en gang,
+<p>Slår du av alt i Varsler, sletter vi tokenet og valgene dine. Sletter du appen, sier Apple eller Google
+fra at tokenet ikke lenger virker neste gang vi sender et varsel, og da sletter vi det sammen med valgene. Ønsker du at vi sletter det med en gang,
 kontakt oss på <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>.</p>
 
 <h2>Hva som lagres på enheten</h2>
-<p>Disse innstillingene og dataene lagres bare på din iPhone (og deles med widgetene og Apple Watch):</p>
+<p>Disse innstillingene og dataene lagres bare på enheten din (og deles på iPhone med widgetene og Apple Watch):</p>
 <ul>
   <li>Valgt tema, koordinatformat og valg i Kart, radar og satellitt.</li>
   <li>Siste og lagret posisjon i Koordinater.</li>
@@ -205,12 +222,13 @@ kontakt oss på <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</
   <li>Favorittskøyter i RS-status, og siste status for widgeten.</li>
   <li>Kartfliser du har sett (høyst 300 MB), så kartet kan vises uten nett.</li>
   <li>Midlertidig kopi av tidevannsdata, så widgetene og klokka kan vise den. Vær- og farevarsler holdes bare i minnet mens appen er åpen.</li>
-  <li>App Attest-nøkkelen, i den sikre brikken på enheten.</li>
+  <li>App Attest-nøkkelen, i den sikre brikken på enheten (iPhone og iPad).</li>
+  <li>Det tilfeldige nummeret for installasjonen, og Firebase-ID og push-token hvis du bruker varsler (Android).</li>
   <li>Valgene i Varsler-fanen og mottatte varsler fra de siste 30 dagene (høyst 100). Eldre varsler slettes
   automatisk, og du kan tømme listen i appen.</li>
 </ul>
 <p>Valgt sted og tidevannsdata sendes mellom iPhone og Apple Watch. På klokka lagres i tillegg siste posisjon og
-valgt koordinatformat. Bortsett fra valgene for varsler, favorittskøyter og App Attest (se over) sendes ingenting av dette til Rescue Norway.
+valgt koordinatformat. Bortsett fra valgene for varsler, favorittskøyter, push-token, App Attest og nummeret for installasjonen (se over) sendes ingenting av dette til Rescue Norway.
 Sletter du appen, slettes alt.</p>
 
 <h2>Det vi ikke gjør</h2>
@@ -224,7 +242,7 @@ Sletter du appen, slettes alt.</p>
 <p>Rescue Norway lagrer push-tokenet og valgene dine bare hvis du har slått på varsler eller bruker widgeten RS-favoritter.
 Varslene kan du se og endre i Varsler-fanen, og slår du av alt, slettes de. I tillegg lagrer vi den offentlige delen av App Attest-nøkkelen,
 tekniske logger og spørsmål til assistenten (se over). Vi kobler ikke noe av dette til hvem du er.
-For data hos MET, NVE, Kartverket, Apple og de andre tjenestene over gjelder deres personvernerklæringer. Har du spørsmål, kontakt oss på
+For data hos MET, NVE, Kartverket, Apple, Google og de andre tjenestene over gjelder deres personvernerklæringer. Har du spørsmål, kontakt oss på
 <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>. Du kan også klage til
 <a href="https://www.datatilsynet.no/">Datatilsynet</a>.</p>
 
@@ -235,7 +253,7 @@ For data hos MET, NVE, Kartverket, Apple og de andre tjenestene over gjelder der
 
 <section id="english" lang="en">
 <h1>Privacy in SAR</h1>
-<p class="sub">Rescue Norway · Last updated 24 December 2026</p>
+<p class="sub">Rescue Norway · Last updated 28 December 2026</p>
 
 <div class="card">
   <p><strong>In short:</strong> SAR has no account, no tracking, no ads and no analytics.
@@ -247,14 +265,18 @@ For data hos MET, NVE, Kartverket, Apple og de andre tjenestene over gjelder der
 </div>
 
 <h2>Who is responsible</h2>
-<p>Rescue Norway is responsible for the SAR app (iPhone, iPad, Apple Watch and widgets). Privacy questions:
+<p>Rescue Norway is responsible for the SAR app (iPhone, iPad, Apple Watch, widgets and Android). Privacy questions:
 <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>.</p>
+<p>This policy covers all versions. On Android, the app currently has the map with vessels and aircraft, Tides, Weather,
+Coordinates and Alerts. What is said about the assistant, vessel and aircraft search, tracks, reports, playback, sea routes, drift calculation, road
+reports, webcams, photos of vessels and aircraft, wind, waves and current in the map, the watch and widgets therefore only applies to iPhone, iPad and Apple Watch.</p>
 
 <h2>Location</h2>
 <p>The app asks for location access <em>while using the app</em>. It is used to show your coordinates in several
 formats and to get tides, weather forecasts and warnings (including flood, landslide and avalanche) where you are. It is also used
 when you ask the assistant (see below). The app does not use location in the
-background. You can turn access off at any time in Settings → Privacy &amp; Security → Location Services.
+background. You can turn access off at any time in Settings → Privacy &amp; Security → Location Services on iPhone, or in Settings → Apps → SAR → Permissions
+on Android. On Android you can also choose to give only your approximate location.
 Without location you can still enter coordinates and pick a place yourself.</p>
 
 <h2>What is sent, and to whom</h2>
@@ -294,11 +316,13 @@ Without location you can still enter coordinates and pick a place yourself.</p>
   <li><strong>OpenStreetMap</strong> (tile.openstreetmap.org): map tiles for the area you view in the map tab when the
   OpenStreetMap layer is selected. Handled under the
   <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation privacy policy</a>.</li>
-  <li><strong>Apple</strong>: your location and what you type in place search, for the place name in the weather tab
+  <li><strong>Norwegian Mapping Authority, on Android</strong> (ws.geonorge.no): the coordinates of the place you view the weather for,
+  rounded to 4 decimals, for the place name in the weather tab, and what you type when you search for places.</li>
+  <li><strong>Apple, on iPhone and iPad</strong>: your location and what you type in place search, for the place name in the weather tab
   and place search in the weather and tides tabs. Satellite imagery in the map tab also comes from Apple. Handled under <a href="https://www.apple.com/legal/privacy/">Apple’s privacy
   policy</a>.</li>
-  <li><strong>Maps and sharing, only when you choose:</strong> if you open a position in Apple Maps, Google Maps or
-  Norgeskart, or share coordinates, they go to the service or recipient you choose.</li>
+  <li><strong>Maps and sharing, only when you choose:</strong> if you open a position in Apple Maps, Google Maps,
+  Norgeskart or another map app, or share coordinates, they go to the service or recipient you choose.</li>
 </ul>
 <p>The app sends all requests encrypted (HTTPS). Requests to MET include the app name and our contact address, as
 MET’s terms require, and so do requests to NVE and the municipality lookup, but nothing that identifies you. Like any website, these services can see the IP address a
@@ -338,20 +362,26 @@ coordinate, and the watch fetches the weather forecast and warnings from the Nor
 that place, with coordinates rounded to 4 decimals, just like the phone. The last position is stored on the watch so the
 watch face complication can show it. It is not sent to Rescue Norway.</p>
 
-<h2>Protecting the service (App Attest)</h2>
-<p>To stop fake requests pretending to be SAR, the app uses Apple’s App Attest. The first time, the app creates a key
+<h2>Protecting the service (App Attest and Play Integrity)</h2>
+<p>To stop fake requests pretending to be SAR, the app uses Apple’s App Attest on iPhone and iPad. The first time, the app creates a key
 in the device’s secure chip, and Apple confirms that it belongs to the genuine SAR app. Our servers store the public
 part of the key and a counter, and check the signature on requests from the app. The key does not say who you are, is
 made only for SAR and cannot be used to follow you in other apps. Apple handles its part under
 <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.</p>
+<p>On Android the app uses Google Play Integrity. When you turn on vessels or aircraft in the map, or open Alerts, the app asks Google Play
+for proof that it is the genuine SAR app on a genuine Android device. Google then uses information about the app and the device, and
+whether the app was obtained from Google Play with the account on the device. We only receive the result of the check, not who you are or which
+account you have. The app sends the proof to our servers together with a random number made for this installation. Our
+servers have the proof checked by Google and give the app access for one hour. Neither the proof nor the number is stored on the servers.
+Google handles its part under <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
 
 <h2>Alerts</h2>
-<p>Alerts are off until you turn something on in the Alerts tab. The first time, the app asks for permission to show
-notifications. If you allow it, Apple gives the app a push address (a token) for the device. The token does not say
+<p>Alerts are off until you turn something on in Alerts (under More on Android). The first time, the app asks for permission to show
+notifications. If you allow it, Apple (iPhone and iPad) or Google (Android) gives the app a push address (a token) for the device. The token does not say
 who you are, but lets us send alerts to this particular device. The app then sends the following to Rescue Norway
 (rescuemaps.no), and again each time you change your choices:</p>
 <ul>
-  <li>The push token, and whether the app is a test build or the regular version.</li>
+  <li>The push token, and whether it is for iPhone/iPad or Android. From iPhone and iPad also whether the app is a test build or the regular version.</li>
   <li>What you want to be alerted about: which aircraft you follow, police districts and incident types from the police
   log, districts, land or sea and whether you want updates from the rescue log (Redningsloggen), and rescue boat
   stations and statuses.</li>
@@ -359,10 +389,15 @@ who you are, but lets us send alerts to this particular device. The app then sen
   fetches water level forecasts from the Norwegian Mapping Authority for these places, without anything that
   identifies you.</li>
 </ul>
-<p>The server stores this with the time of the last change, and only uses it to send you the alerts you chose. The
-alerts themselves are delivered through Apple’s push service (APNs), handled under
+<p>The server stores this with the time of the last change, and only uses it to send you the alerts you chose. Alerts
+to iPhone and iPad are delivered through Apple’s push service (APNs), handled under
 <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>. While the Alerts tab is open, the app also
 fetches the available choices and the list of aircraft currently airborne, without sending anything about you.</p>
+<p>Alerts to Android are delivered through Google’s push service, Firebase Cloud Messaging. Google then receives the push token, the content of the
+alert, a random number for the installation (Firebase ID) and technical information such as which version of the app you have.
+The token and the Firebase ID are only created once you have turned on an alert and allowed notifications. We do not use
+Google’s analytics or advertising tools. Google may process the information outside the EEA. See
+<a href="https://firebase.google.com/support/privacy">Privacy and security in Firebase</a> and <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
 <p>The RS favourites widget sends which rescue boats you have as favourites to Rescue Norway to get their status. On
 iOS 26 and later the app also sends a separate push token for the widget, so it updates when a favourite changes status.
 If you remove the widget or all favourites, the app asks the server to delete this the next time you open the app.
@@ -397,16 +432,16 @@ certain place, the local language model reads the text in the same way as for th
 external AI service. Nothing about you, your location or your device is included in the lookups. The place comes with
 the alert, is estimated and may be inaccurate. If we cannot find a certain place, the alert arrives without a map.
 If you choose “Open the incident at JRCC Norway”, their website opens, and like any website they can see your IP address.</p>
-<p>If you turn everything off in the Alerts tab, we delete the token and your choices. If you delete the app, Apple tells us the token no longer works, and we delete it along with your choices.
+<p>If you turn everything off in Alerts, we delete the token and your choices. If you delete the app, Apple or Google tells us the token no longer works the next time we send an alert, and we delete it along with your choices.
 To have it deleted right
 away, contact <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>.</p>
 
 <h2>What is stored on your device</h2>
 <p>Theme, coordinate format and choices in the map, radar and satellite views, last and saved position in Coordinates,
 chosen weather and tide place, tide favourites and recent places, favourite rescue boats and their latest status for the
-widget, map tiles you have viewed (at most 300 MB), a temporary copy of tide data for the widgets and watch (forecasts and warnings are only kept in memory while the app is open), and the App Attest key in the device’s secure chip. This stays on your iPhone, and is shared with the widgets and
-Apple Watch. The watch also stores its last position and chosen coordinate format. Your alert choices and alerts received in the last 30 days (at most 100) are also stored on the device; older alerts
-are deleted automatically, and you can clear the list in the app. The chosen place and tide data are sent between iPhone and Apple Watch. Apart from your alert choices, favourite rescue boats and App Attest (see
+widget, map tiles you have viewed (at most 300 MB), a temporary copy of tide data for the widgets and watch (forecasts and warnings are only kept in memory while the app is open), the App Attest key in the device’s secure chip (iPhone and iPad), and the random installation number, plus the Firebase ID and push token if you use alerts (Android).
+This stays on your device, and is shared with the widgets and Apple Watch on iPhone. The watch also stores its last position and chosen coordinate format. Your alert choices and alerts received in the last 30 days (at most 100) are also stored on the device; older alerts
+are deleted automatically, and you can clear the list in the app. The chosen place and tide data are sent between iPhone and Apple Watch. Apart from your alert choices, favourite rescue boats, push token, App Attest and the installation number (see
 above), none of it is sent to Rescue Norway. Deleting the app deletes everything.</p>
 
 <h2>What we don’t do</h2>
@@ -416,7 +451,7 @@ above), none of it is sent to Rescue Norway. Deleting the app deletes everything
 <p>Rescue Norway only stores the push token and your choices if you have turned on alerts or use the RS favourites widget.
 You can see and change the alerts in the Alerts tab, and turning everything off deletes them. We also store the public part of the App Attest key,
 technical logs and questions to the assistant (see above). We do not link any of this to who you are. For data held by MET, NVE, the Mapping
-Authority, Apple and the other services above, their privacy policies apply. Questions:
+Authority, Apple, Google and the other services above, their privacy policies apply. Questions:
 <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>. You may also complain to the Norwegian Data
 Protection Authority, <a href="https://www.datatilsynet.no/en/">Datatilsynet</a>.</p>
 </section>
