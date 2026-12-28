@@ -55,9 +55,9 @@
 <h2>Hvem er ansvarlig</h2>
 <p>Rescue Norway er ansvarlig for appen SAR (iPhone, iPad, Apple Watch, widgeter og Android).
 Spørsmål om personvern kan sendes til <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>.</p>
-<p>Erklæringen gjelder alle utgavene. På Android finnes foreløpig Kart med fartøy og fly, Tidevann, Vær, Koordinater og
-Varsler. Det som står om assistenten, søk etter fartøy og fly, spor, rapport, avspilling, sjørute, drivberegning, veimeldinger,
-webkameraer, bilder av fartøy og fly, vind, bølger og strøm i kartet, klokka og widgeter, gjelder derfor bare iPhone, iPad og Apple Watch.</p>
+<p>Erklæringen gjelder alle utgavene. På Android finnes foreløpig Kart med fartøy og fly, Tidevann, Vær, Koordinater,
+RS-status, Varsler og widgetene Tidevann og RS-favoritter. Det som står om assistenten, søk etter fartøy og fly, spor, rapport, avspilling, sjørute, drivberegning, veimeldinger,
+webkameraer, bilder av fartøy og fly, vind, bølger og strøm i kartet og klokka, gjelder derfor bare iPhone, iPad og Apple Watch.</p>
 
 <h2>Posisjon</h2>
 <p>Appen ber om tilgang til posisjon <em>mens appen er i bruk</em>. Posisjonen brukes til å vise koordinatene dine
@@ -179,7 +179,7 @@ Tokenet og Firebase-ID-en lages først når du har slått på et varsel og sagt 
 reklameverktøy. Google kan behandle opplysningene utenfor EØS. Se
 <a href="https://firebase.google.com/support/privacy">Firebase og personvern</a> og <a href="https://policies.google.com/privacy">Googles personvernerklæring</a>.</p>
 <p>Widgeten RS-favoritter sender hvilke redningsskøyter du har som favoritter til Rescue Norway for å hente statusen
-deres. På iOS 26 og nyere sender appen også et eget push-token for widgeten, slik at den oppdateres når en favoritt
+deres. På Android lagrer ikke serveren favorittene. På iOS 26 og nyere sender appen også et eget push-token for widgeten, slik at den oppdateres når en favoritt
 endrer status. Fjerner du widgeten eller alle favorittene, ber appen serveren slette dette neste gang du åpner appen.
 Sletter du appen uten å fjerne widgeten først, sletter vi det når Apple sier fra at tokenet ikke lenger virker, og senest
 når det ikke er fornyet på 60 dager.</p>
@@ -268,8 +268,8 @@ For data hos MET, NVE, Kartverket, Apple, Google og de andre tjenestene over gje
 <p>Rescue Norway is responsible for the SAR app (iPhone, iPad, Apple Watch, widgets and Android). Privacy questions:
 <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>.</p>
 <p>This policy covers all versions. On Android, the app currently has the map with vessels and aircraft, Tides, Weather,
-Coordinates and Alerts. What is said about the assistant, vessel and aircraft search, tracks, reports, playback, sea routes, drift calculation, road
-reports, webcams, photos of vessels and aircraft, wind, waves and current in the map, the watch and widgets therefore only applies to iPhone, iPad and Apple Watch.</p>
+Coordinates, Rescue boats, Alerts, and the Tides and Rescue boats widgets. What is said about the assistant, vessel and aircraft search, tracks, reports, playback, sea routes, drift calculation, road
+reports, webcams, photos of vessels and aircraft, wind, waves and current in the map, and the watch therefore only applies to iPhone, iPad and Apple Watch.</p>
 
 <h2>Location</h2>
 <p>The app asks for location access <em>while using the app</em>. It is used to show your coordinates in several
@@ -399,7 +399,7 @@ The token and the Firebase ID are only created once you have turned on an alert 
 Google’s analytics or advertising tools. Google may process the information outside the EEA. See
 <a href="https://firebase.google.com/support/privacy">Privacy and security in Firebase</a> and <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
 <p>The RS favourites widget sends which rescue boats you have as favourites to Rescue Norway to get their status. On
-iOS 26 and later the app also sends a separate push token for the widget, so it updates when a favourite changes status.
+Android the server does not store the favourites. On iOS 26 and later the app also sends a separate push token for the widget, so it updates when a favourite changes status.
 If you remove the widget or all favourites, the app asks the server to delete this the next time you open the app.
 If you delete the app without removing the widget first, we delete it when Apple tells us the token no longer works, and
 at the latest when it has not been renewed for 60 days.</p>
