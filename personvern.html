@@ -103,12 +103,12 @@ Uten posisjon kan du fortsatt skrive inn koordinater og velge sted selv.</p>
   fartøy eller fly du trykker på et bilde, hentes det direkte fra Redningsselskapet, Wikimedia Commons eller
   planespotters.net. Forespørslene inneholder ikke noe om deg, men eieren kan som alle nettsteder se IP-adressen din.</li>
   <li><strong><a href="https://www.openstreetmap.org/">OpenStreetMap</a></strong> (tile.openstreetmap.org): kartfliser
-  for området du ser på i Kart-fanen når OpenStreetMap-laget er valgt. Behandles etter
+  for området du ser på i Kart-fanen når OpenStreetMap-laget er valgt, og på Android for kartet over et område for veivarsler. Behandles etter
   <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundations personvernerklæring</a>.</li>
   <li><strong>Kartverket, på Android</strong> (ws.geonorge.no): koordinatene til stedet du ser været for, avrundet til 4 desimaler, for
   stedsnavnet øverst i værfanen, og det du skriver når du søker etter steder.</li>
   <li><strong>Apple, på iPhone og iPad</strong>: posisjonen din og det du skriver i stedssøket, for stedsnavn øverst i værfanen og søk
-  etter steder i vær- og tidevannsfanen. Satellittkartet i Kart-fanen hentes også fra Apple. Behandles etter <a href="https://www.apple.com/legal/privacy/">Apples
+  etter steder i vær- og tidevannsfanen og i Varsler. Satellittkartet i Kart-fanen og kartet over et område for veivarsler hentes også fra Apple. Behandles etter <a href="https://www.apple.com/legal/privacy/">Apples
   personvernerklæring</a>.</li>
   <li><strong>Kart og deling, bare når du velger det:</strong> åpner du en posisjon i Apple Kart, Google Maps, Norgeskart
   eller en annen kartapp, eller deler koordinater, går de til tjenesten eller mottakeren du velger.</li>
@@ -173,6 +173,10 @@ denne enheten. Appen sender da dette til Rescue Norway (rescuemaps.no), og på n
   distrikter, land eller sjø og om du vil ha oppdateringer fra Redningsloggen, og redningsskøyte-stasjoner og statuser.</li>
   <li>For tidevannsvarsler: navn og posisjon for favorittene i Tidevann som du slår på varsler for. Serveren
   henter vannstandsvarsel fra Kartverket for disse stedene, uten noe som identifiserer deg.</li>
+  <li>For varsler om veimeldinger: områdene du lager, med navnet du gir dem, stedet avrundet til 2 desimaler (omtrent én kilometer) og avstanden
+  rundt, og hvilke typer meldinger du vil ha. Du søker opp stedet selv, og appen bruker ikke posisjonen din til dette. Serveren husker også
+  hvilke veimeldinger du er varslet om, så du ikke får samme varsel to ganger og kan få beskjed når veien åpner igjen. Serveren vår finner selv ut hvilke
+  meldinger som ligger i områdene dine, så Statens vegvesen får ikke vite noe om dem.</li>
 </ul>
 <p>Serveren lagrer dette sammen med tidspunktet for siste endring, og bruker det bare til å sende deg varslene du har
 valgt. Til iPhone og iPad sendes varslene via Apples push-tjeneste (APNs), som behandler dem etter
@@ -321,12 +325,12 @@ Without location you can still enter coordinates and pick a place yourself.</p>
   Society for Sea Rescue, Wikimedia Commons or planespotters.net. The requests contain nothing about you, but like any
   website the owner can see your IP address.</li>
   <li><strong>OpenStreetMap</strong> (tile.openstreetmap.org): map tiles for the area you view in the map tab when the
-  OpenStreetMap layer is selected. Handled under the
+  OpenStreetMap layer is selected, and on Android for the map of a road alert area. Handled under the
   <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation privacy policy</a>.</li>
   <li><strong>Norwegian Mapping Authority, on Android</strong> (ws.geonorge.no): the coordinates of the place you view the weather for,
   rounded to 4 decimals, for the place name in the weather tab, and what you type when you search for places.</li>
   <li><strong>Apple, on iPhone and iPad</strong>: your location and what you type in place search, for the place name in the weather tab
-  and place search in the weather and tides tabs. Satellite imagery in the map tab also comes from Apple. Handled under <a href="https://www.apple.com/legal/privacy/">Apple’s privacy
+  and place search in the weather and tides tabs and in Alerts. Satellite imagery in the map tab and the map of a road alert area also come from Apple. Handled under <a href="https://www.apple.com/legal/privacy/">Apple’s privacy
   policy</a>.</li>
   <li><strong>Maps and sharing, only when you choose:</strong> if you open a position in Apple Maps, Google Maps,
   Norgeskart or another map app, or share coordinates, they go to the service or recipient you choose.</li>
@@ -398,6 +402,11 @@ who you are, but lets us send alerts to this particular device. The app then sen
   <li>For tide alerts: the name and position of the favourites in Tides that you turn alerts on for. The server
   fetches water level forecasts from the Norwegian Mapping Authority for these places, without anything that
   identifies you.</li>
+  <li>For road report alerts: the areas you create, with the name you give them, the place rounded to 2 decimals (about one
+  kilometre) and the distance around it, and which types of reports you want. You search for the place yourself, and the app does not
+  use your location for this. The server also remembers which road reports you have been alerted about, so you do not get the same
+  alert twice and can be told when the road reopens. Our own server works out which reports are inside your areas, so the
+  Norwegian Public Roads Administration learns nothing about them.</li>
 </ul>
 <p>The server stores this with the time of the last change, and only uses it to send you the alerts you chose. Alerts
 to iPhone and iPad are delivered through Apple’s push service (APNs), handled under
