@@ -41,7 +41,7 @@
 <main>
 
 <h1>Personvern i SAR</h1>
-<p class="sub">Rescue Norway · Sist oppdatert 28. desember 2026</p>
+<p class="sub">Rescue Norway · Sist oppdatert 29. desember 2026</p>
 <p class="lang"><a href="#english">English version below</a></p>
 
 <div class="card">
@@ -56,8 +56,7 @@
 <p>Rescue Norway er ansvarlig for appen SAR (iPhone, iPad, Apple Watch, widgeter og Android).
 Spørsmål om personvern kan sendes til <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>.</p>
 <p>Erklæringen gjelder alle utgavene. På Android finnes foreløpig Kart med fartøy og fly, spor, bilder, søk, sjørute, avspilling, vind, bølger og strøm, drivberegning, rapport, webkameraer, veimeldinger, Tidevann, Vær, Koordinater,
-RS-status, Varsler og widgetene Tidevann og RS-favoritter. Det som står om assistenten
-og klokka, gjelder derfor bare iPhone, iPad og Apple Watch.</p>
+RS-status, Varsler, Helikopter, Assistent og widgetene Tidevann og RS-favoritter. Det som står om klokka, gjelder bare Apple Watch.</p>
 
 <h2>Posisjon</h2>
 <p>Appen ber om tilgang til posisjon <em>mens appen er i bruk</em>. Posisjonen brukes til å vise koordinatene dine
@@ -92,6 +91,9 @@ Uten posisjon kan du fortsatt skrive inn koordinater og velge sted selv.</p>
   «Beregn drift». Serveren vår henter svaret, eller kjører drivberegningen med OpenDrift, og sender det tilbake.
   Vi tar ikke vare på det, bortsett fra midlertidige hurtigbuffere som ikke er knyttet til deg (for eksempel bildet av et fartøy) og de
   tekniske loggene (se under).</li>
+  <li><strong>Helikopter:</strong> mens siden er åpen, henter appen helikoptrene som flyr nå fra Rescue Norway hvert 5. sekund. Legger du til egne
+  callsign, lagres de på enheten og sendes med forespørselen. Posisjonen din sendes ikke. For å vise hvor hvert helikopter er, slås
+  helikopterets posisjon opp hos Kartverket (api.kartverket.no) på Android og hos Apple på iPhone og iPad.</li>
   <li><strong>Veimeldinger:</strong> når veilaget er slått på i Kart, henter appen en felles liste for hele landet fra Rescue
   Norway hvert minutt, med stengte veier og tunneler, ulykker, ras og kolonnekjøring. Verken posisjonen din eller kartutsnittet sendes.
   Serveren vår henter meldingene fra <a href="https://www.vegvesen.no/">Statens vegvesen</a>, uten noe om deg.</li>
@@ -137,6 +139,9 @@ Oppslagene kommer fra serveren vår, så tjenestene ser ikke IP-adressen din.</p
 logg. Loggen inneholder ikke IP-adresse eller posisjonen din, bare om posisjon var med, men svaret kan inneholde avstand og retning
 fra deg. Linjene slettes automatisk etter 30 dager, eller før hvis loggen blir full. Serveren husker i tillegg hva samtalen
 handler om, for eksempel hvilket fartøy, i opptil 30 minutter. Appen husker samtalen bare mens den kjører.</p>
+<p>På Android kan du melde et svar, for eksempel hvis det er støtende eller feil. Da sender appen spørsmålet, svaret og årsaken du
+velger. Vi lagrer det sammen med tidspunktet i en egen fil, uten IP-adresse eller hvem du er, og bruker det til å rette assistenten.
+Meldingene slettes automatisk etter 30 dager, eller før hvis filen blir full.</p>
 <p>Ikke skriv personopplysninger eller annet sensitivt i spørsmålene. Svarene lages automatisk og kan være feil.</p>
 
 <h2>Apple Watch</h2>
@@ -151,7 +156,7 @@ appen en nøkkel i den sikre brikken på enheten, og Apple bekrefter at den tilh
 lagrer den offentlige delen av nøkkelen og en teller, og sjekker signaturen på forespørslene fra appen. Nøkkelen sier
 ikke hvem du er, er laget bare for SAR og kan ikke brukes til å følge deg i andre apper. Apple behandler sin del etter
 <a href="https://www.apple.com/legal/privacy/">Apples personvernerklæring</a>.</p>
-<p>På Android bruker appen Google Play Integrity. Når du slår på fartøy eller fly i Kart, eller åpner Varsler, ber appen Google Play om
+<p>På Android bruker appen Google Play Integrity. Når du slår på fartøy eller fly i Kart, åpner Varsler eller Helikopter, eller spør assistenten, ber appen Google Play om
 et bevis på at det er den ekte SAR-appen på en ekte Android-enhet. Google bruker da opplysninger om appen og enheten, og om
 appen er hentet fra Google Play med kontoen på enheten. Vi får bare svaret på kontrollen, ikke hvem du er eller hvilken konto du har.
 Appen sender beviset til serverne våre sammen med et tilfeldig nummer som er laget for denne installasjonen.
@@ -241,7 +246,7 @@ Sletter du appen, slettes alt.</p>
 <h2>Dine rettigheter</h2>
 <p>Rescue Norway lagrer push-tokenet og valgene dine bare hvis du har slått på varsler eller bruker widgeten RS-favoritter.
 Varslene kan du se og endre i Varsler-fanen, og slår du av alt, slettes de. I tillegg lagrer vi den offentlige delen av App Attest-nøkkelen,
-tekniske logger og spørsmål til assistenten (se over). Vi kobler ikke noe av dette til hvem du er.
+tekniske logger, spørsmål til assistenten og meldte svar (se over). Vi kobler ikke noe av dette til hvem du er.
 For data hos MET, NVE, Kartverket, Apple, Google og de andre tjenestene over gjelder deres personvernerklæringer. Har du spørsmål, kontakt oss på
 <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>. Du kan også klage til
 <a href="https://www.datatilsynet.no/">Datatilsynet</a>.</p>
@@ -253,7 +258,7 @@ For data hos MET, NVE, Kartverket, Apple, Google og de andre tjenestene over gje
 
 <section id="english" lang="en">
 <h1>Privacy in SAR</h1>
-<p class="sub">Rescue Norway · Last updated 28 December 2026</p>
+<p class="sub">Rescue Norway · Last updated 29 December 2026</p>
 
 <div class="card">
   <p><strong>In short:</strong> SAR has no account, no tracking, no ads and no analytics.
@@ -268,8 +273,7 @@ For data hos MET, NVE, Kartverket, Apple, Google og de andre tjenestene over gje
 <p>Rescue Norway is responsible for the SAR app (iPhone, iPad, Apple Watch, widgets and Android). Privacy questions:
 <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>.</p>
 <p>This policy covers all versions. On Android, the app currently has the map with vessels and aircraft, tracks, photos, search, sea routes, playback, wind, waves and current, drift calculation, reports, webcams, road reports, Tides, Weather,
-Coordinates, Rescue boats, Alerts, and the Tides and Rescue boats widgets. What is said about the assistant
-and the watch therefore only applies to iPhone, iPad and Apple Watch.</p>
+Coordinates, Rescue boats, Alerts, Helicopters, the assistant, and the Tides and Rescue boats widgets. What is said about the watch only applies to Apple Watch.</p>
 
 <h2>Location</h2>
 <p>The app asks for location access <em>while using the app</em>. It is used to show your coordinates in several
@@ -303,6 +307,9 @@ Without location you can still enter coordinates and pick a place yourself.</p>
   hours, and wind and current when you tap “Calculate drift”. Our server fetches the answer, or runs the drift
   calculation with OpenDrift, and sends it back. We do not keep it, apart from temporary caches that are not linked to you (such as the photo of a vessel) and the
   technical logs (see below).</li>
+  <li><strong>Helicopters:</strong> while the page is open, the app fetches the helicopters flying now from Rescue Norway every 5 seconds. If you add
+  your own callsigns, they are stored on the device and sent with the request. Your location is not sent. To show where each helicopter is, the
+  helicopter’s position is looked up with the Norwegian Mapping Authority (api.kartverket.no) on Android and with Apple on iPhone and iPad.</li>
   <li><strong>Road reports:</strong> when the road layer is on in the map tab, the app fetches one common list for the whole
   country from Rescue Norway every minute, with closed roads and tunnels, accidents, landslides and convoy driving. Neither your
   location nor the map area is sent. Our server gets the reports from the <a href="https://www.vegvesen.no/en/">Norwegian
@@ -353,6 +360,9 @@ log. The log does not contain your IP address or your location, only whether a l
 contain distance and direction from you. Entries are deleted automatically after 30 days, or sooner if the log fills up.
 The server also remembers what the conversation is about, such as which vessel, for up to 30 minutes. The app only
 remembers the conversation while it is running.</p>
+<p>On Android you can report an answer, for example if it is offensive or wrong. The app then sends the question, the answer and the
+reason you choose. We store this with the time in a separate file, without your IP address or who you are, and use it to correct the
+assistant. Reports are deleted automatically after 30 days, or sooner if the file fills up.</p>
 <p>Do not include personal or other sensitive information in your questions. The answers are generated automatically
 and may be wrong.</p>
 
@@ -368,7 +378,7 @@ in the device’s secure chip, and Apple confirms that it belongs to the genuine
 part of the key and a counter, and check the signature on requests from the app. The key does not say who you are, is
 made only for SAR and cannot be used to follow you in other apps. Apple handles its part under
 <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.</p>
-<p>On Android the app uses Google Play Integrity. When you turn on vessels or aircraft in the map, or open Alerts, the app asks Google Play
+<p>On Android the app uses Google Play Integrity. When you turn on vessels or aircraft in the map, open Alerts or Helicopters, or ask the assistant, the app asks Google Play
 for proof that it is the genuine SAR app on a genuine Android device. Google then uses information about the app and the device, and
 whether the app was obtained from Google Play with the account on the device. We only receive the result of the check, not who you are or which
 account you have. The app sends the proof to our servers together with a random number made for this installation. Our
@@ -450,7 +460,7 @@ above), none of it is sent to Rescue Norway. Deleting the app deletes everything
 <h2>Your rights</h2>
 <p>Rescue Norway only stores the push token and your choices if you have turned on alerts or use the RS favourites widget.
 You can see and change the alerts in the Alerts tab, and turning everything off deletes them. We also store the public part of the App Attest key,
-technical logs and questions to the assistant (see above). We do not link any of this to who you are. For data held by MET, NVE, the Mapping
+technical logs, questions to the assistant and reported answers (see above). We do not link any of this to who you are. For data held by MET, NVE, the Mapping
 Authority, Apple, Google and the other services above, their privacy policies apply. Questions:
 <a href="mailto:sarapp@rescuenorway.no">sarapp@rescuenorway.no</a>. You may also complain to the Norwegian Data
 Protection Authority, <a href="https://www.datatilsynet.no/en/">Datatilsynet</a>.</p>
