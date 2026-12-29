@@ -174,9 +174,11 @@ denne enheten. Appen sender da dette til Rescue Norway (rescuemaps.no), og på n
   <li>For tidevannsvarsler: navn og posisjon for favorittene i Tidevann som du slår på varsler for. Serveren
   henter vannstandsvarsel fra Kartverket for disse stedene, uten noe som identifiserer deg.</li>
   <li>For varsler om veimeldinger: områdene du lager, med navnet du gir dem, stedet avrundet til 2 desimaler (omtrent én kilometer) og avstanden
-  rundt, og hvilke typer meldinger du vil ha. Du søker opp stedet selv, og appen bruker ikke posisjonen din til dette. Serveren husker også
+  rundt, og hvilke typer meldinger du vil ha. Følger du en vei, lagres veinummeret, og et sted med navn og avstand på samme måte hvis du ikke følger
+  hele veien. Velger du tunneler, lagres hvilke. Listen over tunneler hentes fra serveren vår, og søket i den skjer på telefonen din. Stedene søker du
+  opp selv, eller de kommer fra veimeldingen du trykket på. Appen bruker ikke posisjonen din til dette. Serveren husker også
   hvilke veimeldinger du er varslet om, så du ikke får samme varsel to ganger og kan få beskjed når veien åpner igjen. Serveren vår finner selv ut hvilke
-  meldinger som ligger i områdene dine, så Statens vegvesen får ikke vite noe om dem.</li>
+  meldinger som gjelder områdene, veiene og tunnelene dine, så Statens vegvesen får ikke vite noe om dem.</li>
 </ul>
 <p>Serveren lagrer dette sammen med tidspunktet for siste endring, og bruker det bare til å sende deg varslene du har
 valgt. Til iPhone og iPad sendes varslene via Apples push-tjeneste (APNs), som behandler dem etter
@@ -403,9 +405,11 @@ who you are, but lets us send alerts to this particular device. The app then sen
   fetches water level forecasts from the Norwegian Mapping Authority for these places, without anything that
   identifies you.</li>
   <li>For road report alerts: the areas you create, with the name you give them, the place rounded to 2 decimals (about one
-  kilometre) and the distance around it, and which types of reports you want. You search for the place yourself, and the app does not
-  use your location for this. The server also remembers which road reports you have been alerted about, so you do not get the same
-  alert twice and can be told when the road reopens. Our own server works out which reports are inside your areas, so the
+  kilometre) and the distance around it, and which types of reports you want. If you follow a road, the road number is
+  stored, and a place with its name and distance in the same way unless you follow the whole road. If you choose tunnels, we store
+  which ones. The list of tunnels is fetched from our server, and searching it happens on your phone. You search for the places
+  yourself, or they come from the road report you tapped. The app does not use your location for this. The server also remembers which road reports you have been alerted about, so you do not get the same
+  alert twice and can be told when the road reopens. Our own server works out which reports concern your areas, roads and tunnels, so the
   Norwegian Public Roads Administration learns nothing about them.</li>
 </ul>
 <p>The server stores this with the time of the last change, and only uses it to send you the alerts you chose. Alerts
